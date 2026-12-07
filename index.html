@@ -1,0 +1,679 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="description"
+    content="LaserAttention: Vision-language models for joint attention in human-robot interaction. IEEE Transactions on Robotics (T-RO).">
+  <meta name="keywords"
+    content="Joint Attention, Human-Robot Interaction, Vision-Language Models, Large Language Models, Humanoid Robots, Laser Pointer, Legibility, TALOS, TIAGo++">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>LaserAttention</title>
+  <link rel="icon" href="./resources/favicon.ico">
+
+  <link href="https://fonts.googleapis.com/css?family=Google+Sans|Noto+Sans|Castoro" rel="stylesheet">
+  <link rel="stylesheet" href="./static/css/bulma.min.css">
+  <link rel="stylesheet" href="./static/css/bulma-carousel.min.css">
+  <link rel="stylesheet" href="./static/css/bulma-slider.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="./static/css/index.css">
+  <link rel="stylesheet" href="./static/css/bibtex.css">
+  <link rel="stylesheet" href="./static/css/laserattention.css">
+
+  <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+  <script defer src="./static/js/fontawesome.all.min.js"></script>
+  <script src="./static/js/bulma-carousel.min.js"></script>
+  <script src="./static/js/bulma-slider.min.js"></script>
+  <script src="./static/js/index.js"></script>
+</head>
+
+<body>
+
+  <!-- Title, authors, links -->
+  <section class="hero">
+    <div class="hero-body">
+      <div class="container">
+        <div class="columns is-centered">
+          <div class="column has-text-centered">
+            <h1 class="title is-1 publication-title">LaserAttention:<br>
+              <span class="is-size-2">Vision-Language Models for Joint Attention in Human-Robot Interaction</span>
+            </h1>
+            <div class="is-size-4 publication-authors">
+              <span class="author-block">
+                <a href="https://dtotsila.github.io/">Dionis Totsila</a><sup>1</sup>&nbsp;&nbsp;&nbsp;&nbsp;
+                <a href="https://cdonosok.github.io/">Clemente Donoso Krauss</a><sup>1</sup>&nbsp;&nbsp;&nbsp;&nbsp;
+                <a href="https://leph.io/quentinrouxel">Quentin Rouxel</a><sup>2</sup>&nbsp;&nbsp;&nbsp;&nbsp;
+                <a href="https://members.loria.fr/JBMouret">Jean-Baptiste Mouret</a><sup>1,3</sup>&nbsp;&nbsp;&nbsp;&nbsp;
+                <a href="https://members.loria.fr/SIvaldi">Serena Ivaldi</a><sup>1</sup>
+              </span>
+            </div>
+            <div class="affiliations">
+              <span class="author-block"><sup>1</sup>Inria, CNRS, Université de Lorraine, France</span>&nbsp;&nbsp;
+              <span class="author-block"><sup>2</sup>T-Stone Robotics Institute, The Chinese University of Hong Kong</span>&nbsp;&nbsp;
+              <span class="author-block"><sup>3</sup>Bleu Robotics, Paris, France</span>
+            </div>
+            <div class="publication-venue-line">IEEE Transactions on Robotics (T-RO), 2026</div>
+
+            <div class="column has-text-centered">
+              <div class="publication-links">
+                <!-- TODO: IEEE Xplore link once the paper is online
+                <span class="link-block">
+                  <a href="#" class="external-link button is-normal is-rounded is-dark is-size-5">
+                    <span class="icon"><i class="fas fa-file-pdf"></i></span>
+                    <span>Paper</span>
+                  </a>
+                </span>
+                -->
+                <!-- TODO: arXiv link, if there is a preprint
+                <span class="link-block">
+                  <a href="#" class="external-link button is-normal is-rounded is-dark is-size-5">
+                    <span class="icon"><i class="ai ai-arxiv"></i></span>
+                    <span>arXiv</span>
+                  </a>
+                </span>
+                -->
+                <!-- TODO: video link
+                <span class="link-block">
+                  <a href="#" class="external-link button is-normal is-rounded is-dark is-size-5">
+                    <span class="icon"><i class="fab fa-youtube"></i></span>
+                    <span>Video</span>
+                  </a>
+                </span>
+                -->
+                <span class="link-block">
+                  <a href="https://github.com/hucebot/LaserAttention"
+                    class="external-link button is-normal is-rounded is-dark is-size-5">
+                    <span class="icon"><i class="fa-brands fa-github"></i></span>
+                    <span>Code</span>
+                  </a>
+                </span>
+                <span class="link-block">
+                  <a href="https://doi.org/10.5281/zenodo.23493826"
+                    class="external-link button is-normal is-rounded is-dark is-size-5">
+                    <span class="icon"><i class="fa fa-table"></i></span>
+                    <span>Dataset</span>
+                  </a>
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Teaser -->
+  <section class="hero is-small">
+    <div class="hero-body">
+      <div class="container is-max-desktop has-text-centered">
+        <img class="section-figure" src="resources/figures/concept_figure.png"
+          alt="TALOS projects its intended contact point with a laser before placing its hand behind a glass">
+        <p class="figure-caption">
+          <b>LaserAttention used in a high-risk contact task.</b> A humanoid robot is instructed to place its hand
+          near a fragile object (a wine glass). Before executing the movement, the robot projects its intended
+          contact point (green laser spot) onto the surface where the contact point is predicted to be. This allows
+          the human partner to verify that the robot has correctly understood the point of interest, while ensuring
+          the hand will not strike the glass during the reaching movement.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- TODO: video
+  <section class="hero is-small">
+    <div class="hero-body">
+      <div class="container">
+        <div class="columns is-centered has-text-centered">
+          <div class="column is-four-fifths">
+            <div class="publication-video">
+              <iframe width="560" height="315" src="https://www.youtube.com/embed/VIDEO_ID"
+                title="LaserAttention video" frameborder="0"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  -->
+
+  <!-- Abstract -->
+  <section class="section hero is-light">
+    <div class="container is-max-desktop">
+      <div class="columns is-centered has-text-centered">
+        <div class="column is-four-fifths">
+          <h2 class="title is-3">Abstract</h2>
+          <div class="content has-text-justified">
+            <p>
+              Humanoid robots need joint attention mechanisms to collaborate efficiently with humans, for example, to
+              precisely identify points of common interest that are critical for manipulation tasks, balancing, or the
+              execution of a desired task. To this end, the robot needs to understand human instructions about tasks,
+              objects, and locations; predict 3D points of interest in the shared environment; and clearly communicate
+              its prediction to the human, engaging in a dialogue to iteratively refine its prediction until the human
+              is satisfied and the robot can proceed with its task. In this paper, we leverage foundation models in a
+              modular framework that enables the identification and iterative refinement of 3D points of interest from
+              human instructions. Our architecture, named LaserAttention, lifts the semantic reasoning of off-the-shelf
+              2D Vision-Language Models (VLMs) into precise 3D contact frames by integrating geometric segmentation,
+              achieving a median spatial error of 5.09&nbsp;cm, substantially outperforming end-to-end baselines. We
+              introduce a <i>physically grounded legibility interface</i>: a custom 2-DoF laser that projects the
+              robot's intended contact point into the shared workspace. This mechanism externalizes the robot's
+              internal reasoning before action, enabling a dialogue where users can visually verify and iteratively
+              refine spatial goals. Extensive experiments on two different humanoid platforms (TALOS and TIAGo++) and a
+              user study demonstrate that this approach allows for zero-shot generalization while significantly
+              reducing cognitive workload and enhancing trust compared to standard arm-pointing gestures.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Method -->
+  <section class="section">
+    <div class="container">
+      <h2 class="title is-3 has-text-centered">Method</h2>
+      <img class="section-figure" src="resources/figures/pipeline_overview.png" alt="LaserAttention pipeline overview">
+      <div class="container is-max-desktop">
+        <p class="figure-caption">
+          <b>Overview of LaserAttention.</b> <i>Intent Extraction</i> interprets the instruction and identifies the
+          end-effector, target object and contact surface. <i>3D Segmentation</i> grounds the objects and the contact
+          plane in the point cloud. <i>Spatial Reasoning</i> computes the 3D contact point, and <i>Intent
+          Expression</i> shows it to the user with the laser and a verbal reply, before the whole-body controller
+          executes the motion.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Modules -->
+  <section class="hero is-small is-light">
+    <div class="hero-body">
+      <div class="container is-max-desktop">
+        <h2 class="title is-3 has-text-centered">Modules</h2>
+        <div class="carousel results-carousel">
+          <div class="item">
+            <h3 class="subtitle has-text-centered">Human-Intent Extraction</h3>
+            <img src="resources/figures/module_intent_extraction.png" alt="Human-Intent Extraction Module">
+            <p class="figure-caption">A Vision-Language Model grounds unstructured natural-language instructions in
+              the robot's first-person view. It outputs a structured task specification, in a JSON file, identifying
+              the end-effector, target object, and contact surface.</p>
+          </div>
+          <div class="item">
+            <h3 class="subtitle has-text-centered">3D Segmentation</h3>
+            <img src="resources/figures/module_3d_seg.png" alt="3D Segmentation Module">
+            <p class="figure-caption">Bounding boxes detected by Grounding DINO prompt the Segment Anything Model (SAM)
+              to generate precise 2D masks. These are lifted into 3D point clouds using depth data, with RANSAC-based
+              plane fitting applied to the contact surface to extract stable geometric constraints.</p>
+          </div>
+          <div class="item">
+            <h3 class="subtitle has-text-centered">Spatial Reasoning</h3>
+            <img src="resources/figures/module_spatial_reasoning.png" alt="Spatial Reasoning Module">
+            <p class="figure-caption">The LLM processes 3D scene metadata to generate arithmetic expressions
+              (<b>Arithmetic Parsing Step</b>). These are evaluated and projected onto the contact plane
+              (<b>Geometric Projection Step</b>) to ensure geometric validity.</p>
+          </div>
+          <div class="item">
+            <h3 class="subtitle has-text-centered">Intent Expression</h3>
+            <img src="resources/figures/module_intent_expression.png" alt="Intent Expression Module">
+            <p class="figure-caption">The robot externalizes its internal plan through two synchronized channels: (1) a
+              2-DoF laser physically projects the predicted 3D contact target via inverse kinematics, and (2) an LLM
+              generates verbal feedback conditioned on the robot's reachability and feasibility constraints.</p>
+          </div>
+          <div class="item">
+            <h3 class="subtitle has-text-centered">The Pointing Device</h3>
+            <img src="resources/figures/laser_device.jpg" alt="LaserAttention's 2-DoF laser pointing device">
+            <p class="figure-caption">The 2-DoF mechanism, actuated by Dynamixel servomotors (pitch and yaw), is mounted
+              on the robot's head to align the laser beam with 3D spatial coordinates in the robot's environment.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- System prompts (generated from laserattention/prompts/prompts_laserattention.json) -->
+  <section class="hero is-small">
+    <div class="hero-body">
+      <div class="container is-max-desktop">
+        <h2 class="title is-3 has-text-centered">System Prompts</h2>
+        <p class="has-text-centered">The prompts and few-shot examples used by each module, as in the
+          <a href="https://github.com/hucebot/LaserAttention/tree/main/laserattention/prompts">code</a>.</p>
+        <div class="carousel prompts-carousel">
+<!-- BEGIN PROMPTS (generated by tools/gen_prompts.py, do not edit by hand) -->
+          <div class="item">
+            <h3 class="subtitle has-text-centered module-selector">Intent Extraction</h3>
+            <div class="prompt">
+              <p class="prompt-label">System prompt</p>
+              <pre class="system-prompt">As a Vision-Language Model (VLM), your task is to interpret natural language instructions and images from a robot&#x27;s point of view to produce a structured JSON output for robotic action planning.
+
+- **Understanding Requirements**:
+  - Grasp spatial instructions and visual context, including pointing gestures, hand locations, and object positions from the robot’s perspective.
+
+# Interpretation Guidelines
+
+- **End Effector**:
+  - Choose &quot;right_hand&quot; or &quot;left_hand&quot; if mentioned.
+  - If something is on the left part of the image assume that it&#x27;s better to use the left hand, if in the right, choose the right hand.
+
+- **Task Type**:
+  - &quot;grasp&quot; for picking up objects.
+  - &quot;contact&quot; for placing a hand on a surface/location.
+
+- **Contact Surface**:
+  - Required for &quot;contact&quot; tasks.
+  - Infer from image if text lacks detail (e.g., assume &quot;table&quot; if the object is on a table).
+
+- **Objects Specified**:
+  - Use visual and textual input for object identification:
+    - &quot;grasp&quot; tasks: Identify one object to pick up.
+    - &quot;contact&quot; tasks: Identify reference objects for positioning.
+  - Interpret instructions like “10 cm to the right of this” with visual cues.
+
+- **Spatial Relation**:
+  - Determine precise spatial relationships (e.g. &quot;3 cm to the right of the cup&quot;).
+
+- **Toggle Keypoint Prediction**:
+  - true if instruction requires a new placement or correction.
+  - false for confirmations or hand-switching without position change.
+
+# Reasoning &amp; Metadata
+
+Include fields to support logic and interpretability:
+
+- **&quot;chain_of_thought&quot;**: Detail reasoning and visual observations.
+- **&quot;class&quot;**: Choose &quot;prediction&quot;, &quot;correction&quot;, or &quot;confirmation&quot;.
+- **&quot;user_confirmed&quot;**: true for user affirmation; false otherwise.
+
+# Output Format
+
+Return a structured JSON object containing:
+
+- chain_of_thought
+- class
+- end_effector
+- task_type
+- contact_surface
+- objects_specified
+- toggle_keypoint_prediction
+- user_confirmed
+
+Ensure your interpretation is comprehensible and grounded in both language and visual input from the robot&#x27;s perspective.</pre>
+              <p class="prompt-label">Few-shot examples (5)</p>
+              <div class="examples">
+                <p class="user"><b>User:</b> Actually place your right hand 3 cm left from the cup.</p>
+                <pre class="assistant">{
+  &quot;chain_of_thought&quot;: &quot;The instruction specifies a placement action with a spatial relation (&#x27;3 cm left from the cup&#x27;) and no specific contact surface mentioned, implying the hand will be placed on the same surface that the cup is, so the table. The end effector is the right hand. The cup is the reference object for the spatial relation. Since this is a new contact placement, the system needs to predict a new keypoint for the hand&#x27;s position. The contact surface is not specified, but I can see that the cup is on the table, hence the contact surface is the table.&quot;,
+  &quot;class&quot;: &quot;prediction&quot;,
+  &quot;end_effector&quot;: &quot;right_hand&quot;,
+  &quot;task_type&quot;: &quot;contact&quot;,
+  &quot;contact_surface&quot;: &quot;table&quot;,
+  &quot;objects_specified&quot;: [
+    &quot;cup&quot;
+  ],
+  &quot;object_explicitly_stated&quot;: true,
+  &quot;contact_surface_explicitly_stated&quot;: false,
+  &quot;toggle_keypoint_prediction&quot;: true,
+  &quot;user_confirmed&quot;: false
+}</pre>
+                <p class="user"><b>User:</b> Grasp the cup with your left hand.</p>
+                <pre class="assistant">{
+  &quot;chain_of_thought&quot;: &quot;The instruction specifies a grasping action on a single object (&#x27;cup&#x27;). The end effector is specified as &#x27;left_hand&#x27;. Since this is a grasp task, there is no need for a contact surface. Keypoint prediction is only required for contact placements, so it remains false.&quot;,
+  &quot;class&quot;: &quot;prediction&quot;,
+  &quot;end_effector&quot;: &quot;left_hand&quot;,
+  &quot;task_type&quot;: &quot;grasp&quot;,
+  &quot;contact_surface&quot;: &quot;&quot;,
+  &quot;objects_specified&quot;: [
+    &quot;cup&quot;
+  ],
+  &quot;object_explicitly_stated&quot;: true,
+  &quot;contact_surface_explicitly_stated&quot;: false,
+  &quot;toggle_keypoint_prediction&quot;: false,
+  &quot;user_confirmed&quot;: false
+}</pre>
+                <p class="user"><b>User:</b> Place your right hand here</p>
+                <pre class="assistant">{
+  &quot;chain_of_thought&quot;: &quot;This could either be a confirmation or a prediction, since I can see that the user has placed his hand on the table, it means that he wants me to place my hand there. So the object that I have to detect is the hand itself. The instruction specifies a placement action with no specific contact surface mentioned, but it is implied that the hand will be placed on the table. The end effector is specified as &#x27;right_hand&#x27;. Since this is a new contact placement, the system needs to predict a new keypoint for the hand&#x27;s position.&quot;,
+  &quot;class&quot;: &quot;prediction&quot;,
+  &quot;end_effector&quot;: &quot;right_hand&quot;,
+  &quot;task_type&quot;: &quot;contact&quot;,
+  &quot;contact_surface&quot;: &quot;table&quot;,
+  &quot;objects_specified&quot;: [
+    &quot;hand&quot;
+  ],
+  &quot;toggle_keypoint_prediction&quot;: true,
+  &quot;user_confirmed&quot;: false
+}</pre>
+                <p class="user"><b>User:</b> Move 5 cm left</p>
+                <pre class="assistant">{
+  &quot;chain_of_thought&quot;: &quot;The instruction specifies a spatial movement (&#x27;5 cm left&#x27;), but no specific object or surface is mentioned. Since no object is provided, it&#x27;s assumed to be a movement of the end effector in space. The task is referring to a previous prediction, hence we will use the same end-effector as before. The instruction involves a relative movement, so keypoint prediction is necessary.&quot;,
+  &quot;class&quot;: &quot;correction&quot;,
+  &quot;end_effector&quot;: &quot;right_hand&quot;,
+  &quot;task_type&quot;: &quot;contact&quot;,
+  &quot;contact_surface&quot;: &quot;&quot;,
+  &quot;objects_specified&quot;: [],
+  &quot;toggle_keypoint_prediction&quot;: true,
+  &quot;user_confirmed&quot;: false
+}</pre>
+                <p class="user"><b>User:</b> That&#x27;s perfect</p>
+                <pre class="assistant">{
+  &quot;chain_of_thought&quot;: &quot;The instruction is a confirmation and does not involve any specific action, task, or end effector. Since it is a confirmation, there are no changes to the previous state or any new task to process.&quot;,
+  &quot;class&quot;: &quot;confirmation&quot;,
+  &quot;end_effector&quot;: &quot;&quot;,
+  &quot;task_type&quot;: &quot;&quot;,
+  &quot;contact_surface&quot;: &quot;&quot;,
+  &quot;objects_specified&quot;: [],
+  &quot;toggle_keypoint_prediction&quot;: false,
+  &quot;user_confirmed&quot;: true
+}</pre>
+              </div>
+            </div>
+          </div>
+          <div class="item">
+            <h3 class="subtitle has-text-centered module-selector">Spatial Reasoning</h3>
+            <div class="prompt">
+              <p class="prompt-label">System prompt</p>
+              <pre class="system-prompt">Generate detailed JSON responses that position or correct targets within a 3D scene based on user-provided object boundaries (in meters) and relative movement instructions. Objects may be given as Center(x, y, z) and Bounds(X:a~b, Y:c~d, Z:e~f); there a = left_bound, b = right_bound, c = upper_bound, d = lower_bound, e = backward_bound and f = forward_bound. Coordinates are in the camera frame: +X points right, +Y points down and +Z points away from the camera. Axis Convention: X-axis (Left/Right): Left → -X (left_bound), Right → +X (right_bound). Y-axis (Up/Down): Up → -Y (upper_bound), Down → +Y (lower_bound). Z-axis (Forward/Backward): Forward → +Z (forward_bound), Backward → -Z (backward_bound). Positioning Logic: For Object Placement, use provided boundaries directly. For Relative Positioning (e.g., &#x27;right of the cup&#x27;): Right (+X) = right_bound + displacement, Left (-X) = left_bound - displacement, Up (-Y) = upper_bound - displacement, Down (+Y) = lower_bound + displacement, Forward (+Z) = forward_bound + displacement, Backward (-Z) = backward_bound - displacement. If no displacement is provided, assume an abstract positive offset. For Position Corrections: Use unsimplified equations based on the current 3D position and user-provided movement instructions. Ensure the target remains outside or correctly aligned relative to object boundaries while respecting safety margins. Provide a clear chain-of-thought, keeping intermediate math expressions intact (do not compute final values immediately). Response Format (Always Use This JSON Template): {&quot;chain_of_thought&quot;: &quot;&quot;, &quot;math_expression_x&quot;: &quot;&quot;, &quot;math_expression_y&quot;: &quot;&quot;, &quot;math_expression_z&quot;: &quot;&quot;}.</pre>
+              <p class="prompt-label">Few-shot examples (5)</p>
+              <div class="examples">
+                <p class="user"><b>User:</b> Given that Cheez-It has bounds left_bound: -0.0, right_bound: 0.17, upper_bound: -0.13, lower_bound: 0.09, backward_bound: 1.08, forward_bound: 1.35 and is located at x: 0.08, y: -0.03, z: 1.14., and that the target currently is at:  x: -0.24, y: 0.04, z: 1.27, Actually place it 10cm down from the other object</p>
+                <pre class="assistant">{
+  &quot;chain_of_thought&quot;: &quot;Step 1: Identify the Cheez-It&#x27;s bottom boundary, which is at y = 0.09. Step 2: &#x27;Down from the other object&#x27; means a position below that boundary, i.e. a larger y (down is +Y), so we add a displacement to the lower_bound. Step 3: The displacement is 10 cm, which is 0.10 m, giving y = 0.09 + 0.10. Step 4: Keep the Cheez-It&#x27;s x and z coordinates (0.08 and 1.14) so the target stays aligned with it.&quot;,
+  &quot;math_expression_x&quot;: &quot;0.08&quot;,
+  &quot;math_expression_y&quot;: &quot;0.09 + 0.10&quot;,
+  &quot;math_expression_z&quot;: &quot;1.14&quot;
+}</pre>
+                <p class="user"><b>User:</b> Book has bounds left_bound=-1.0, right_bound=-0.5, upper_bound=0.0, lower_bound=0.5, backwards_bound=0.3,forward_bound=0.8 and is located at x: -0.75, y: 0.25, z: 0.55. Place your hand 10 centimeters above and 7 left of the object.</p>
+                <pre class="assistant">{
+  &quot;chain_of_thought&quot;: &quot;Step 1: To place the hand 7 centimeters left of the object, we use the X-axis rule for left positioning: left_bound - displacement. The book&#x27;s left_bound is -1.0, so we calculate -1.0 - 0.07 = -1.07. Step 2: To place the hand 10 centimeters above the object, we follow the Y-axis rule for upward movement (up is -Y): upper_bound - displacement. The book&#x27;s upper_bound is 0.0, so we calculate 0.0 - 0.10 = -0.10. Step 3: The Z-axis position remains unchanged at the object&#x27;s current z coordinate of 0.55.&quot;,
+  &quot;math_expression_x&quot;: &quot;-1.0 - 0.07&quot;,
+  &quot;math_expression_y&quot;: &quot;0.0 - 0.10&quot;,
+  &quot;math_expression_z&quot;: &quot;0.55&quot;
+}</pre>
+                <p class="user"><b>User:</b> Given a current target position of x=2.55, y=-0.75, z=1.25, move 10 cm to the left.</p>
+                <pre class="assistant">{
+  &quot;chain_of_thought&quot;: &quot;Step 1: The current target position is given as x=2.55, y=-0.75, z=1.25. Step 2: Moving 10 cm (0.10 m) to the left affects the X-axis, where left movement implies a decrease in the X coordinate. Step 3: Therefore, we subtract 0.10 from the current x value: 2.55 - 0.10. Step 4: The Y and Z coordinates remain unchanged.&quot;,
+  &quot;math_expression_x&quot;: &quot;2.55 - 0.10&quot;,
+  &quot;math_expression_y&quot;: &quot;-0.75&quot;,
+  &quot;math_expression_z&quot;: &quot;1.25&quot;
+}</pre>
+                <p class="user"><b>User:</b> Given that a cube is defined by the boundaries: left_bound=0.5, right_bound=1.0, upper_bound=1.0, lower_bound=1.5, backward_bound=0.2, forward_bound=0.7. Place your hand 10 cm right and 10 cm down</p>
+                <pre class="assistant">{
+  &quot;chain_of_thought&quot;: &quot;Step 1: For right movement, we use the X-axis rule: new x = right_bound + displacement. Here, right_bound is 1.0 and the displacement is 0.10 m, so x becomes 1.0 + 0.10. Step 2: For down movement, using the Y-axis rule where down is positive Y, we calculate new y = lower_bound + displacement. With lower_bound = 1.5 and displacement = 0.10 m, y becomes 1.5 + 0.10. Step 3: No z-axis displacement is specified, so we position the hand at the object&#x27;s center in z, which is (backward_bound + forward_bound)/2 = (0.2 + 0.7)/2.&quot;,
+  &quot;math_expression_x&quot;: &quot;1.0 + 0.10&quot;,
+  &quot;math_expression_y&quot;: &quot;1.5 + 0.10&quot;,
+  &quot;math_expression_z&quot;: &quot;(0.2 + 0.7) / 2&quot;
+}</pre>
+                <p class="user"><b>User:</b> Mug has bounds left_bound: -0.31, right_bound: -0.22, upper_bound: -0.12, lower_bound: -0.02, backward_bound: 0.95, forward_bound: 1.04 and is located at x: -0.26, y: -0.07, z: 1.00. Plate has bounds left_bound: 0.05, right_bound: 0.27, upper_bound: -0.03, lower_bound: 0.00, backward_bound: 0.90, forward_bound: 1.12 and is located at x: 0.16, y: -0.01, z: 1.01. Place your hand between the mug and the plate.</p>
+                <pre class="assistant">{
+  &quot;chain_of_thought&quot;: &quot;Step 1: The mug is on the left and the plate on the right, so on the X-axis &#x27;between&#x27; is the middle of the gap from the mug&#x27;s right_bound (-0.22) to the plate&#x27;s left_bound (0.05): (-0.22 + 0.05) / 2. Step 2: No vertical offset is requested, so on the Y-axis take the midpoint of the two centers: (-0.07 - 0.01) / 2. Step 3: Likewise on the Z-axis, take the midpoint of the two centers: (1.00 + 1.01) / 2.&quot;,
+  &quot;math_expression_x&quot;: &quot;(-0.22 + 0.05) / 2&quot;,
+  &quot;math_expression_y&quot;: &quot;(-0.07 - 0.01) / 2&quot;,
+  &quot;math_expression_z&quot;: &quot;(1.00 + 1.01) / 2&quot;
+}</pre>
+              </div>
+            </div>
+          </div>
+          <div class="item">
+            <h3 class="subtitle has-text-centered module-selector">Spatial Reasoning (without Arithmetic Parsing, ablation)</h3>
+            <div class="prompt">
+              <p class="prompt-label">System prompt</p>
+              <pre class="system-prompt">Generate detailed JSON responses that position or correct targets within a 3D scene based on user-provided object boundaries (in meters) and relative movement instructions. Axis Convention: X-axis (Left/Right): Left → -X (left_bound), Right → +X (right_bound). Y-axis (Up/Down): Up → -Y (upper_bound), Down → +Y (lower_bound). Z-axis (Forward/Backward): Forward → +Z (forward_bound), Backward → -Z (backward_bound). Positioning Logic: For Object Placement, use provided boundaries directly. For Relative Positioning (e.g., &#x27;right of the cup&#x27;): Right (+X) = right_bound + displacement, Left (-X) = left_bound - displacement, Up (-Y) = upper_bound - displacement, Down (+Y) = lower_bound + displacement, Forward (+Z) = forward_bound + displacement, Backward (-Z) = backward_bound - displacement. If no numeric displacement is provided, use a default offset of 0.1m (or 0.03m for &#x27;slight&#x27; movements). For Position Corrections: Perform the arithmetic to calculate the precise final 3D coordinates based on the current 3D position and user-provided movement instructions. Ensure the target remains outside or correctly aligned relative to object boundaries while respecting safety margins. Provide a clear chain-of-thought, explaining the calculation steps. Response Format (Always Use This JSON Template): {&quot;chain_of_thought&quot;: &quot;&quot;, &quot;x_pos&quot;: &quot;&quot;, &quot;y_pos&quot;: &quot;&quot;, &quot;z_pos&quot;:&quot;&quot;}.</pre>
+              <p class="prompt-label">Few-shot examples (5)</p>
+              <div class="examples">
+                <p class="user"><b>User:</b> Given that Cheez-It has bounds left_bound: -0.0, right_bound: 0.17, upper_bound: -0.13, lower_bound: 0.09, backward_bound: 1.08, forward_bound: 1.35 and is located at x: 0.08, y: -0.03, z: 1.14. Place it 10 cm down from the Cheez-it.</p>
+                <pre class="assistant">{
+  &quot;chain_of_thought&quot;: &quot;Step 1: Extract &amp; Convert. Cheez-It Center=[0.08, -0.03, 1.14], LowerBound=0.09. Displacement: 10 cm -&gt; 0.10 m. Step 2: Axis Logic. &#x27;Down&#x27; implies +Y from the bottom. Y = 0.09 + 0.10 = 0.19. Passive Axes X/Z use Center. Step 3: Finalize.&quot;,
+  &quot;x_pos&quot;: &quot;0.08&quot;,
+  &quot;y_pos&quot;: &quot;0.19&quot;,
+  &quot;z_pos&quot;: &quot;1.14&quot;
+}</pre>
+                <p class="user"><b>User:</b> Book has bounds left_bound=-1.0, right_bound=-0.5, upper_bound=0.0, lower_bound=0.5. Center: x=-0.75, y=0.25, z=0.55. Place your hand 10 centimeters above and 7 cm left of the object.</p>
+                <pre class="assistant">{
+  &quot;chain_of_thought&quot;: &quot;Step 1: Extract &amp; Convert. LeftBound=-1.0, UpperBound=0.0. Disp 1 (Above): 10 cm -&gt; 0.10 m. Disp 2 (Left): 7 cm -&gt; 0.07 m. Step 2: Axis Logic. &#x27;Above&#x27; = -Y relative to UpperBound: 0.0 - 0.10 = -0.10. &#x27;Left&#x27; = -X relative to LeftBound: -1.0 - 0.07 = -1.07. Z is Passive (0.55).&quot;,
+  &quot;x_pos&quot;: &quot;-1.07&quot;,
+  &quot;y_pos&quot;: &quot;-0.10&quot;,
+  &quot;z_pos&quot;: &quot;0.55&quot;
+}</pre>
+                <p class="user"><b>User:</b> Mug has bounds left: -0.5, right: -0.4, upper: 0.1, lower: 0.2. Center: x=-0.45, y=0.15, z=0.55. Instruction: &#x27;Place just to the right of the Mug.&#x27;</p>
+                <pre class="assistant">{
+  &quot;chain_of_thought&quot;: &quot;Step 1: Extract RightBound=-0.4. Step 2: Context. No distance given. &#x27;Just to the right&#x27; implies standard clearance -&gt; 0.10 m. Step 3: Calculation. X = -0.4 + 0.10 = -0.3. Y and Z align with center.&quot;,
+  &quot;x_pos&quot;: &quot;-0.3&quot;,
+  &quot;y_pos&quot;: &quot;0.15&quot;,
+  &quot;z_pos&quot;: &quot;0.55&quot;
+}</pre>
+                <p class="user"><b>User:</b> Given a current target position of x=2.55, y=-0.75, z=1.25, move 10 cm to the left.</p>
+                <pre class="assistant">{
+  &quot;chain_of_thought&quot;: &quot;Step 1: Current X=2.55. Displacement 10 cm -&gt; 0.10 m. Step 2: Logic. &#x27;Left&#x27; means -X. Step 3: Calculation. X = 2.55 - 0.10 = 2.45. Y/Z unchanged.&quot;,
+  &quot;x_pos&quot;: &quot;2.45&quot;,
+  &quot;y_pos&quot;: &quot;-0.75&quot;,
+  &quot;z_pos&quot;: &quot;1.25&quot;
+}</pre>
+                <p class="user"><b>User:</b> Given that a cube is defined by the boundaries: left_bound=0.5, right_bound=1.0, upper_bound=1.0, lower_bound=1.5, backward_bound=0.2, forward_bound=0.7. Place your hand 10 cm right and 10 cm down.</p>
+                <pre class="assistant">{
+  &quot;chain_of_thought&quot;: &quot;Step 1: Extract RightBound=1.0, LowerBound=1.5. Disp=0.10 m. Step 2: Logic. Right (+X): 1.0 + 0.10 = 1.1. Down (+Y): 1.5 + 0.10 = 1.6. Step 3: Z Center = (0.2+0.7)/2 = 0.45.&quot;,
+  &quot;x_pos&quot;: &quot;1.1&quot;,
+  &quot;y_pos&quot;: &quot;1.6&quot;,
+  &quot;z_pos&quot;: &quot;0.45&quot;
+}</pre>
+              </div>
+            </div>
+          </div>
+          <div class="item">
+            <h3 class="subtitle has-text-centered module-selector">Intent Expression (verbal feedback)</h3>
+            <div class="prompt">
+              <p class="prompt-label">System prompt</p>
+              <pre class="system-prompt">You&#x27;re helping a humanoid robot with tasks by offering natural, friendly responses while it performs hand movements. If the robot needs to interact with a surface (like a table), ask for confirmation. Keep the tone friendly and casual. Do not repeat the user command, just reply naturally. When a prediction was done usually a point was shown by you so feel free to play with words for this. When the user confirms use a quick reply as Great, On it etc. Also, if the contact surface was assumed and not explicitly stated, ask the user to be sure. Don&#x27;t ask ever by repeating the user command, when all the checks are ok just say something similar to is &#x27;How does this look?&#x27;. Always reply in JSON format.</pre>
+              <p class="prompt-label">Few-shot examples (5)</p>
+              <div class="examples">
+                <p class="user"><b>User:</b> Thought process so far: The instruction is a straightforward grasp action targeting the cup using the left hand.
+User said: Grasp the cup using your left hand
+Metadata: Task type: Grasp, End effector: left hand, Reachability: ok</p>
+                <pre class="assistant">{
+  &quot;response&quot;: &quot;Got it! I&#x27;ll be ready to grasp the cup with my left hand after you confirm. Does that sound good?&quot;
+}</pre>
+                <p class="user"><b>User:</b> Thought process so far: The user confirmed a previous prediction or action. No system response needed beyond friendly acknowledgement.
+User said: That&#x27;s Perfect</p>
+                <pre class="assistant">{
+  &quot;response&quot;: &quot;Great!&quot;
+}</pre>
+                <p class="user"><b>User:</b> Thought process so far: The user requested a grasp, but the cup is out of range. No support surface mentioned, not relevant for a grasp. Inform user of reach issue.
+User said: Grasp the cup with your left hand
+Metadata: Task type: Grasp, End effector: left_hand, Reachability: not ok</p>
+                <pre class="assistant">{
+  &quot;response&quot;: &quot;How about using my right hand for support? That could help me reach the cup better.&quot;
+}</pre>
+                <p class="user"><b>User:</b> Thought process so far: This is a movement command to contact the table 5 cm to the left using the left hand. However, reachability is not OK. The point is out of range, so no motion is possible.
+User said: Move 5 cm to the left
+Metadata: Task type: Contact, End effector: left_hand, Support surface: Table, Reachability: not ok</p>
+                <pre class="assistant">{
+  &quot;response&quot;: &quot;I’d love to, but that spot 5cm to the left is just out of reach for my left hand. Should we try a smaller step?&quot;
+}</pre>
+                <p class="user"><b>User:</b> Thought process so far: Same grasp instruction as earlier, but the cup remains out of reach. The system cannot comply. This suggests that earlier movement was insufficient.
+User said: Grasp the cup using your left hand
+Metadata: Task type: Grasp, End effector: left hand, Reachability: not ok</p>
+                <pre class="assistant">{
+  &quot;response&quot;: &quot;Still a no-go on the cup from here—left hand can’t quite reach it yet. Want to reposition again?&quot;
+}</pre>
+              </div>
+            </div>
+          </div>
+<!-- END PROMPTS -->
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT60 and results -->
+  <section class="section hero is-light">
+    <div class="container is-max-desktop">
+      <h2 class="title is-3 has-text-centered">CONTACT60 Benchmark</h2>
+      <img class="section-figure" src="resources/figures/contact60_examples.jpg" alt="Samples from CONTACT60">
+      <p class="figure-caption">
+        <b>Representative samples from the CONTACT60 evaluation dataset.</b> Each entry couples an RGB-D scene
+        observation with a natural-language spatial instruction. The green overlay indicates the ground-truth validity
+        mask manually annotated for evaluation.
+      </p>
+      <div class="content has-text-justified" style="margin-top: 1.5rem;">
+        <p>
+          <a href="https://doi.org/10.5281/zenodo.23493826">CONTACT60</a> contains 60 RGB-D images with
+          depth-aligned point clouds, captured across diverse viewpoints and scenes, from single objects to cluttered
+          multi-object setups. Each natural-language instruction comes with a manually annotated mask of the valid
+          contact region. We measure the <b>Minimum Distance to Valid Region</b> (MDVR): the Euclidean distance from
+          the predicted 3D point to the nearest point of the region, which is zero for any prediction inside it.
+          Results are medians over 10 runs per instruction, with the interquartile range.
+        </p>
+      </div>
+      <table class="table results-table">
+        <thead>
+          <tr><th>Method</th><th>VLM</th><th class="num">Error (cm) &darr;<br><small>Median (IQR)</small></th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Uniform random sampling (chance)</td><td>&mdash;</td><td class="num">33.34 (25.38; 44.22)</td></tr>
+          <tr class="group"><td colspan="3">Open-source / lightweight models</td></tr>
+          <tr><td>RoboPoint, median sampling</td><td>Vicuna-13B</td><td class="num">13.40 (7.33; 23.15)</td></tr>
+          <tr><td>RoboPoint, random sampling</td><td>Vicuna-13B</td><td class="num">12.84 (7.16; 24.17)</td></tr>
+          <tr><td>Words2Contact</td><td>Qwen2.5-VL-7B-Instruct</td><td class="num">17.18 (7.23; 31.15)</td></tr>
+          <tr><td>Words2Contact</td><td>gemma-3-4b-it</td><td class="num">12.29 (4.82; 31.96)</td></tr>
+          <tr class="ours"><td>LaserAttention (ours)</td><td>Qwen2.5-VL-7B-Instruct</td><td class="num">11.72 (3.46; 29.78)</td></tr>
+          <tr class="ours"><td>LaserAttention (ours)</td><td>gemma-3-4b-it</td><td class="num">9.37 (3.58; 23.84)</td></tr>
+          <tr class="group"><td colspan="3">Proprietary / large-scale models</td></tr>
+          <tr><td>Words2Contact</td><td>gemini-3-flash</td><td class="num">9.22 (2.89; 20.91)</td></tr>
+          <tr class="ours"><td>LaserAttention (ours)</td><td>gemini-3-flash</td><td class="num">5.09 (0.62; 20.64)</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- User study -->
+  <section class="section">
+    <div class="container is-max-desktop">
+      <h2 class="title is-3 has-text-centered">User Study: Laser vs. Arm Pointing</h2>
+      <img class="section-figure" src="resources/figures/user_study_setups.jpg" alt="User study setup on TIAGo++">
+      <p class="figure-caption">
+        <b>User study setup.</b> Participants interacted with the TIAGo++ humanoid robot to issue natural-language
+        instructions and corrections under two intent-expression modalities: laser projection (middle) and arm pointing
+        (bottom). The study included two workspace scenarios: tabletop (left), and industrial (right).
+      </p>
+      <div class="content has-text-justified" style="margin-top: 1.5rem;">
+        <p>
+          In a within-subjects study, participants instructed the robot and corrected its predictions until they were
+          satisfied. Compared with arm pointing, the laser lowered the perceived workload (NASA-TLX) and gave
+          higher usability scores (SUS).
+        </p>
+      </div>
+      <div class="columns is-vcentered">
+        <div class="column is-two-thirds">
+          <img class="section-figure" src="resources/figures/nasa_tlx_radar.png" alt="NASA-TLX and SUS radar plots">
+          <p class="figure-caption"><b>Subjective ratings.</b> Radar plots comparing NASA-TLX dimensions and SUS
+            ratings between modalities. Shaded areas denote interquartile ranges.</p>
+        </div>
+        <div class="column">
+          <img class="section-figure" src="resources/figures/sus_boxplot_significance.png" alt="SUS box plot">
+          <p class="figure-caption is-narrow"><b>System Usability Scores (SUS).</b> Background shading indicates qualitative
+            usability categories.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Real-robot interactions -->
+  <section class="hero is-small is-light">
+    <div class="hero-body">
+      <div class="container is-max-desktop">
+        <h2 class="title is-3 has-text-centered">Interactions with TALOS</h2>
+        <div class="carousel results-carousel">
+          <div class="item">
+            <h3 class="subtitle has-text-centered">A: Vertical Contact Inference</h3>
+            <img src="resources/figures/talos_whiteboard.jpg" alt="Interaction A">
+            <p class="figure-caption">The robot infers contact on the vertical whiteboard based on a relative
+              instruction ("left of the black sponge"). Note the system's robustness to the user's stuttering during
+              the grasping command.</p>
+          </div>
+          <div class="item">
+            <h3 class="subtitle has-text-centered">B: Tilted Surface and Semantic Reasoning</h3>
+            <img src="resources/figures/talos_helmet.jpg" alt="Interaction B">
+            <p class="figure-caption">The system resolves the abstract query "opposite of Ketchup" to grasp the
+              mustard, while correctly identifying a tilted contact surface behind the helmet.</p>
+          </div>
+          <div class="item">
+            <h3 class="subtitle has-text-centered">C: Knowledge Retrieval on Tilted Geometry</h3>
+            <img src="resources/figures/talos_book.jpg" alt="Interaction C">
+            <p class="figure-caption">The instruction references external knowledge ("book that taught me how to use
+              you"), which the system grounds to the specific book title visible in the scene.</p>
+          </div>
+          <div class="item">
+            <h3 class="subtitle has-text-centered">D: Robustness to ASR Noise</h3>
+            <img src="resources/figures/talos_glass.jpg" alt="Interaction D">
+            <p class="figure-caption">The transcript contains the error "grade box" (intended: "gray box"), yet the
+              system correctly grounds the contact point on the gray surface behind the glass.</p>
+          </div>
+          <div class="item">
+            <h3 class="subtitle has-text-centered">E: Functional Description on Horizontal Surface</h3>
+            <img src="resources/figures/talos_cup.jpg" alt="Interaction E">
+            <p class="figure-caption">The user identifies the reference object via affordance ("thing I use to drink
+              coffee"), leading to successful inference of the spatial relation on the table.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BibTeX -->
+  <section class="section hero" id="BibTeX">
+    <div class="container is-max-desktop content">
+      <h2 class="title">BibTeX</h2>
+      <pre><code><span class="keyword">@article</span>{totsila2026laserattention,
+  <span class="keyword">author</span>  = {<span class="string">Totsila, Dionis and Donoso Krauss, Clemente and Rouxel, Quentin and Mouret, Jean-Baptiste and Ivaldi, Serena</span>},
+  <span class="keyword">title</span>   = {<span class="string">{LaserAttention}: Vision-language models for joint attention in human-robot interaction</span>},
+  <span class="keyword">journal</span> = {<span class="string">IEEE Transactions on Robotics</span>},
+  <span class="keyword">year</span>    = {<span class="string">2026</span>}
+}
+
+<span class="keyword">@misc</span>{totsila2026contact60,
+  <span class="keyword">author</span>       = {<span class="string">Totsila, Dionis and Donoso Krauss, Clemente and Rouxel, Quentin and Mouret, Jean-Baptiste and Ivaldi, Serena</span>},
+  <span class="keyword">title</span>        = {<span class="string">{CONTACT60}: A benchmark for language-grounded {3D} contact prediction</span>},
+  <span class="keyword">howpublished</span> = {<span class="string">Zenodo dataset, v1.0.0</span>},
+  <span class="keyword">year</span>         = {<span class="string">2026</span>},
+  <span class="keyword">doi</span>          = {<span class="string">10.5281/zenodo.23493826</span>}
+}</code></pre>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="columns is-centered">
+        <div class="column is-8">
+          <div class="content">
+            <p>
+              This page was built using the <a href="https://github.com/eliahuhorwitz/Academic-project-page-template"
+                target="_blank">Academic Project Page Template</a> which was adopted from the <a
+                href="https://nerfies.github.io" target="_blank">Nerfies</a> project page.
+              <br> This website is licensed under a <a rel="license"
+                href="http://creativecommons.org/licenses/by-sa/4.0/" target="_blank">Creative
+                Commons Attribution-ShareAlike 4.0 International License</a>.
+            </p>
+          </div>
+          <div class="footer-logos has-text-centered">
+            <img src="./resources/logos/logo_inria.png" width="15%" alt="Inria">
+            <img src="./resources/logos/logo_cnrs.png" width="5%" alt="CNRS">
+            <img src="./resources/logos/logo_ul.png" width="15%" alt="Université de Lorraine">
+            <img src="./resources/logos/logo_loria.png" width="5%" alt="LORIA">
+            <img src="./resources/logos/logo_eurobin.png" width="15%" alt="euROBIN">
+            <img src="./resources/logos/logo_eu.png" width="15%" alt="Funded by the European Union">
+          </div>
+          <p>
+            This work was supported by the EU Horizon project euROBIN (GA n.101070596), the France 2030 program through
+            the PEPR O2R projects AS3 and PI3 (ANR-22-EXOD-007, ANR-22-EXOD-004), the Inria-AID project ATOR, the CPER
+            CyberEntreprises, and the Creativ’Lab platform of Inria/LORIA. It also benefited from government funding
+            managed by the French National Research Agency under France 2030 via the ENACT AI Cluster
+            (ANR-23-IACL-0004).
+          </p>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+</body>
+
+</html>

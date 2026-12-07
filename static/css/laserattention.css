@@ -1,0 +1,115 @@
+/* LaserAttention additions to the Academic Project Page template */
+
+.publication-venue-line {
+  font-size: 1.25rem;
+  color: #555;
+  margin-top: 0.5rem;
+}
+
+.affiliations {
+  font-size: 1.05rem;
+  color: #555;
+}
+
+.figure-caption {
+  font-size: 1rem;
+  color: #4a4a4a;
+  margin-top: 0.75rem;
+  text-align: justify;
+}
+
+.section-figure {
+  width: 100%;
+  border-radius: 6px;
+}
+
+/* Carousel items: the template sets font-size 0 on items, reset it for captions */
+.results-carousel .item .figure-caption,
+.results-carousel .item h3 {
+  font-size: 1rem;
+}
+
+.results-carousel .item img {
+  width: 100%;
+  max-height: 34rem;
+  object-fit: contain;
+}
+
+/* System prompts */
+.prompts-carousel {
+  overflow: hidden;
+}
+
+.prompts-carousel .item {
+  font-size: 1rem;
+  padding: 0.5rem 3.5rem;
+}
+
+.module-selector {
+  font-weight: 600;
+  margin-bottom: 1rem !important;
+}
+
+.prompt-label {
+  font-weight: 600;
+  margin: 0.75rem 0 0.25rem;
+}
+
+.prompt pre {
+  white-space: pre-wrap;
+  word-break: break-word;
+  font-size: 0.85rem;
+  text-align: left;
+  color: #333;
+}
+
+.figure-caption.is-narrow {
+  text-align: left;
+}
+
+.prompt .system-prompt {
+  max-height: 20rem;
+}
+
+.prompt .examples {
+  max-height: 26rem;
+  overflow-y: auto;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  padding: 0.75rem 1rem;
+  text-align: left;
+}
+
+.prompt .examples .user {
+  margin: 0.75rem 0 0.25rem;
+}
+
+.prompt .examples .assistant {
+  background-color: #eef4f3;
+}
+
+/* Results table */
+.results-table {
+  margin: 0 auto;
+  font-size: 1rem;
+}
+
+.results-table td.num,
+.results-table th.num {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.results-table tr.ours td {
+  font-weight: 600;
+}
+
+.results-table tr.group td {
+  font-style: italic;
+  background-color: #f5f5f5;
+}
+
+.footer-logos img {
+  margin: 1%;
+  vertical-align: middle;
+}
