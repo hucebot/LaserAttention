@@ -1,0 +1,17 @@
+# Core (LaserAttention pipeline and the Words2Contact baseline)
+numpy
+scipy
+opencv-python
+open3d
+matplotlib
+pillow
+pyransac3d
+simpleeval
+torch
+transformers>=4.50  # Gemma 3 support
+accelerate          # device_map="auto"
+openai              # OpenAI API, and Gemini through its OpenAI-compatible endpoint
+
+# Optional
+# - Janus VLMs:       pip install git+https://github.com/deepseek-ai/Janus.git
+# - RoboPoint baseline: install https://github.com/wentaoyuan/RoboPoint (provides the `robopoint` package)

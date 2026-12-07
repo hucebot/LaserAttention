@@ -1,0 +1,169 @@
+version: '3.8'
+
+x-ros-env: &ros-env
+  ROS_MASTER_URI: ${ROS_MASTER_URI}
+  ROS_IP: ${ROS_IP}
+  ROS_HOSTNAME: ${ROS_IP}
+
+x-gpu-env: &gpu-env
+  DISPLAY: ${DISPLAY}
+  XAUTHORITY: ${XAUTHORITY}
+  XDG_RUNTIME_DIR: ${XDG_RUNTIME_DIR}
+  NVIDIA_DRIVER_CAPABILITIES: all
+  QT_X11_NO_MITSHM: 1
+
+x-ulimits: &ulimits
+  rtprio: 99
+
+x-llm-env: &llm-env
+  OPENAI_KEY: ${OPENAI_KEY}
+  HF_TOKEN: ${HF_TOKEN}
+
+services:
+  ros_orbbec:
+    image: inria_docker:ros_orbbec
+    container_name: ros_orbbec
+    runtime: nvidia
+    network_mode: host
+    privileged: true
+    ipc: host
+    environment:
+      <<: *gpu-env
+      <<: *ros-env
+    devices:
+      - /dev/dri
+      - /dev/snd
+      - /dev/input
+      - /dev/bus/usb
+    volumes:
+      - /tmp/.X11-unix:/tmp/.X11-unix:rw
+      - /tmp/docker_share:/tmp/docker_share
+      - ./rviz:/root/rviz  # RViz configs for the camera container
+    ulimits:
+      <<: *ulimits
+
+  tts_ros:
+    image: tts_ros:latest
+    container_name: tts_ros
+    runtime: nvidia
+    network_mode: host
+    environment:
+      <<: *ros-env
+    devices:
+      - /dev/snd
+      - /dev/dri
+    volumes:
+      - ./speech_gen:/home/tts
+    depends_on:
+      - ros_orbbec
+
+  whisper_ros:
+    image: whisper_ros:latest
+    container_name: whisper_ros
+    runtime: nvidia
+    network_mode: host
+    environment:
+      <<: *ros-env
+    devices:
+      - /dev/snd
+      - /dev/dri
+    volumes:
+      - ./whisper:/catkin_ws/src
+      - ./models:/catkin_ws/models
+    depends_on:
+      - ros_orbbec
+
+  words2contact:
+    image: words2contact_ros:latest
+    container_name: words2contact
+    runtime: nvidia
+    network_mode: host
+    privileged: true
+    ipc: host
+    environment:
+      <<: *gpu-env
+      <<: *ros-env
+      <<: *llm-env
+    devices:
+      - /dev/bus/usb
+    volumes:
+      - /tmp/.X11-unix:/tmp/.X11-unix:rw
+      - /tmp/docker_share:/tmp/docker_share
+      - ./debug:/home/words2contact/debug
+      - ./words2contact:/home/words2contact/words2contact
+      - ./words2contact/models:/home/words2contact/models
+      - ./prompts:/home/words2contact/prompts
+    ulimits:
+      <<: *ulimits
+    depends_on:
+      - ros_orbbec
+      - whisper_ros
+      - laser_dxl
+      - graspnet
+      - tts_ros
+
+  laser_dxl:
+    image: laser_dxl:latest
+    container_name: laser_dxl
+    runtime: nvidia
+    network_mode: host
+    privileged: true
+    ipc: host
+    environment:
+      <<: *gpu-env
+      <<: *ros-env
+    devices:
+      - /dev/bus/usb
+    volumes:
+      - /tmp/.X11-unix:/tmp/.X11-unix:rw
+      - /tmp/docker_share:/tmp/docker_share
+      - ./laser_dxl/scripts:/code/scripts
+      - ./laser_dxl/models:/code/models
+    ulimits:
+      <<: *ulimits
+    depends_on:
+      - ros_orbbec
+
+  graspnet:
+    image: graspnet:latest
+    container_name: graspnet
+    runtime: nvidia
+    network_mode: host
+    privileged: true
+    ipc: host
+    environment:
+      <<: *gpu-env
+      <<: *ros-env
+    devices:
+      - /dev/bus/usb
+    volumes:
+      - /tmp/.X11-unix:/tmp/.X11-unix:rw
+      - /tmp/docker_share:/tmp/docker_share
+      - ./contact_graspnet/checkpoints/contact_graspnet_models:/temp/contact_graspnet/checkpoints
+      - ./contact_graspnet/data/test_data:/temp/contact_graspnet/test_data
+      - ./contact_graspnet/scripts/main.py:/temp/contact_graspnet/contact_graspnet/ros_test.py
+    ulimits:
+      <<: *ulimits
+    depends_on:
+      - ros_orbbec
+
+  streamdeck_controller:
+    image: streamdeck_controller:latest
+    container_name: streamdeck_controller
+    runtime: nvidia
+    network_mode: host
+    privileged: true
+    ipc: host
+    environment:
+      <<: *gpu-env
+      <<: *ros-env
+    devices:
+      - /dev/bus/usb
+      - /dev/input
+    volumes:
+      - /tmp/.X11-unix:/tmp/.X11-unix:rw
+      - ./stream_deck_controller:/code/stream_deck_controller
+    ulimits:
+      <<: *ulimits
+    depends_on:
+      - ros_orbbec

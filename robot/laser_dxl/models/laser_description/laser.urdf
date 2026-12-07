@@ -1,0 +1,176 @@
+<?xml version="1.0"?>
+<robot name="laser_arm">
+
+    <!-- Materials -->
+    <material name="blue">
+        <color rgba="0 0 0.8 1" />
+    </material>
+    <material name="red">
+        <color rgba="1 0 0 1" />
+    </material>
+    <material name="green">
+        <color rgba="0 1 0 1" />
+    </material>
+    <material name="yellow">
+        <color rgba="1 1 0 1" />
+    </material>
+    <material name="light_grey">
+        <color rgba="0.6 0.6 0.6 1" />
+    </material>
+    <material name="dark_grey">
+        <color rgba="0.4 0.4 0.4 1" />
+    </material>
+
+    <!-- Base Link -->
+    <link name="base">
+        <inertial>
+            <origin rpy="0 0 0" xyz="0 0 0" />
+            <mass value="10.0" />
+            <inertia ixx="0.1" ixy="0" ixz="0" iyy="0.1" iyz="0" izz="0.1" />
+        </inertial>
+        <visual>
+            <origin rpy="3.14159265359 0 1.57079632679" xyz="0 0 0.028" />
+            <geometry>
+                <mesh filename="meshes/talos_head_laser.stl" scale="0.001 0.001 0.001" />
+            </geometry>
+            <material name="dark_grey" />
+        </visual>
+    </link>
+
+    <!-- Joint: Base to First Motor -->
+    <joint name="joint_base_to_motor_1" type="fixed">
+        <origin rpy="0 0 0" xyz="0.029 0 0.003" />
+        <parent link="base" />
+        <child link="motor_1" />
+    </joint>
+
+    <!-- First Motor -->
+    <link name="motor_1">
+        <visual>
+            <origin rpy="0 0 3.14159265359" xyz="0 0 0.0365" />
+            <geometry>
+                <mesh filename="meshes/dxl_ax12.stl" scale="0.001 0.001 0.001" />
+            </geometry>
+            <material name="dark_grey" />
+        </visual>
+        <collision>
+            <origin rpy="0 0 0" xyz="-0.012 0 0.046" />
+            <geometry>
+                <box size="0.0485 0.026 0.032" />
+            </geometry>
+        </collision>
+    </link>
+
+    <!-- Joint: First Motor to Second Motor -->
+    <joint name="joint_motor_1_to_motor_2" type="revolute">
+        <origin rpy="0 0 0" xyz="0.0 0.0 0.068" />
+        <parent link="motor_1" />
+        <child link="motor_2" />
+        <axis xyz="0 0 1" />
+        <limit effort="5.0" lower="-3.1416" upper="3.1416" velocity="5.0" />
+        <dynamics damping="0.5" />
+    </joint>
+
+    <!-- Second Motor -->
+    <link name="motor_2">
+        <visual>
+            <origin rpy="0 1.5708 1.5708" xyz="0 0 0.024" />
+            <geometry>
+                <mesh filename="meshes/dxl_ax12.stl" scale="0.001 0.001 0.001" />
+            </geometry>
+            <material name="dark_grey" />
+        </visual>
+        <collision>
+            <origin rpy="0 1.5708 1.5708" xyz="0 0 0.027" />
+            <geometry>
+                <box size="0.0485 0.026 0.032" />
+            </geometry>
+        </collision>
+    </link>
+
+    <!-- Joint: Second Motor to Mount -->
+    <joint name="joint_motor_2_to_mount" type="revolute">
+        <origin rpy="0 0 0" xyz="0 0.02 0.03" />
+        <parent link="motor_2" />
+        <child link="mount" />
+        <axis xyz="0 1 0" />
+        <limit effort="5.0" lower="-1.97" upper="1.97" velocity="5.0" />
+        <dynamics damping="0.5" />
+    </joint>
+
+    <!-- Mount -->
+    <link name="mount">
+        <visual>
+            <origin rpy="0 0 -1.5708" xyz="0 0.0 0.01" />
+            <geometry>
+                <box size="0.004 0.025 0.037" />
+            </geometry>
+            <material name="light_grey" />
+        </visual>
+        <visual>
+            <origin rpy="0 0 0" xyz="0 -0.022 0.025" />
+            <geometry>
+                <box size="0.025 0.048 0.007" />
+            </geometry>
+            <material name="light_grey" />
+        </visual>
+        <collision>
+            <origin rpy="0 0 -1.5708" xyz="0 0.0 0.01" />
+            <geometry>
+                <box size="0.004 0.025 0.037" />
+            </geometry>
+        </collision>
+        <collision>
+            <origin rpy="0 0 0" xyz="0 -0.022 0.025" />
+            <geometry>
+                <box size="0.025 0.048 0.007" />
+            </geometry>
+        </collision>
+    </link>
+
+    <!-- Joint: Mount to Laser -->
+    <joint name="joint_mount_to_laser" type="fixed">
+        <origin rpy="0 0 0" xyz="0.0 0 -0.002" />
+        <parent link="mount" />
+        <child link="laser_link" />
+    </joint>
+
+    <link name="laser_link">
+        <visual>
+            <origin rpy="0 0 0" xyz="0 -0.022 0.038" />
+            <geometry>
+                <box size="0.025 0.029 0.01578" />
+            </geometry>
+            <material name="red" />
+        </visual>
+        <collision>
+            <origin rpy="0 0 0" xyz="0 -0.022 0.038" />
+            <geometry>
+                <box size="0.025 0.029 0.017" />
+            </geometry>
+        </collision>
+    </link>
+
+    <joint name="joint_eef_joint" type="fixed">
+        <origin rpy="0 0 0" xyz="0.012 -0.0218 0.041" />
+        <parent link="laser_link" />
+        <child link="laser_eef" />
+    </joint>
+
+    <link name="laser_eef">
+        <visual>
+            <origin rpy="0 0 0" xyz="0 0 0" />
+            <geometry>
+                <box size="0.005 0.005 0.005" />
+            </geometry>
+            <material name="blue" />
+        </visual>
+        <collision>
+            <origin rpy="0 0 0" xyz="0 0 0" />
+            <geometry>
+                <box size="0.005 0.005 0.005" />
+            </geometry>
+        </collision>
+    </link>
+
+</robot>

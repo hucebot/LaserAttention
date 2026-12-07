@@ -1,0 +1,16 @@
+buttons:
+  - name: "MIC"
+    position: 0
+    type: "speak"
+    on_press: true
+    on_release: true
+    color_active: "#27a007"
+    color_inactive: "#bababa"
+
+  - name: "Init w2s"
+    position: 1
+    type: "init_words_to_contact"
+    on_press: true
+    on_release: false
+    color_active: "#ff8c00"
+    color_inactive: "#bababa"
