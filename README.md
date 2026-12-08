@@ -4,13 +4,13 @@
 
 <div align="center">
 
-[![Paper](https://img.shields.io/badge/Paper-T--RO_2026-blue)](#citing-laserattention)
+[![Paper](https://img.shields.io/badge/Paper-T--RO_2026-blue)](https://hal.science/hal-05766960)
 [![Dataset](https://img.shields.io/badge/Dataset-CONTACT60-cyan)](https://doi.org/10.5281/zenodo.23493826)
 [![Website](https://img.shields.io/badge/Website-purple)](https://hucebot.github.io/LaserAttention/)
 </div>
 
 
-Official implementation of the paper *"LaserAttention: Vision-language models for joint attention in human-robot interaction"*, accepted in IEEE Transactions on Robotics (T-RO).
+Official implementation of the paper *"LaserAttention: Vision-language models for joint attention in human-robot interaction"*, accepted in IEEE Transactions on Robotics (T-RO). The paper is on [HAL](https://hal.science/hal-05766960).
 
 This repository contains the foundation-model part of the system (intent extraction, 3D segmentation, spatial reasoning), the baselines we compare against, the system prompts, and the ROS stack that runs on the robot (laser pointer, speech, dialogue). For the whole-body controllers, please visit [SEIKO](https://github.com/hucebot/seiko_controller_code) (TALOS) and [tiago_wbc_ros2](https://github.com/hucebot/tiago_wbc_ros2) (TIAGo++).
 
