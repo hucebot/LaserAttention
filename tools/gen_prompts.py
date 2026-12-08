@@ -1,4 +1,4 @@
-"""Regenerate the System Prompts carousel of index.html from the code's prompt file.
+"""Regenerate the System Prompts of index.html (one collapsible block per module) from the code's prompt file.
 
 Usage (from the website root):
     python tools/gen_prompts.py path/to/LaserAttention/laserattention/prompts/prompts_laserattention.json
@@ -30,13 +30,13 @@ def pretty(text: str) -> str:
         return str(text)
 
 
-def carousel(prompts: dict) -> str:
+def blocks(prompts: dict) -> str:
     out = []
     for key, title in TITLES.items():
         p = prompts[key]
         out += [
-            '          <div class="item">',
-            f'            <h3 class="subtitle has-text-centered module-selector">{html.escape(title)}</h3>',
+            '          <details class="prompt-module">',
+            f'            <summary>{html.escape(title)}</summary>',
             '            <div class="prompt">',
             '              <p class="prompt-label">System prompt</p>',
             f'              <pre class="system-prompt">{html.escape(p["system_prompt"].strip())}</pre>',
@@ -46,7 +46,7 @@ def carousel(prompts: dict) -> str:
         for ex in p["examples"]:
             out.append(f'                <p class="user"><b>User:</b> {html.escape(str(ex["user"]).strip())}</p>')
             out.append(f'                <pre class="assistant">{html.escape(pretty(ex["assistant"]))}</pre>')
-        out += ['              </div>', '            </div>', '          </div>']
+        out += ['              </div>', '            </div>', '          </details>']
     return "\n".join(out) + "\n"
 
 
@@ -56,8 +56,8 @@ def main() -> None:
     prompts = json.loads(Path(sys.argv[1]).read_text(encoding="utf-8"))["prompts"]
     page = INDEX.read_text(encoding="utf-8")
     start, stop = page.index(BEGIN) + len(BEGIN), page.index(END)
-    INDEX.write_text(page[:start] + carousel(prompts) + page[stop:], encoding="utf-8")
-    print(f"Updated {INDEX} with {len(TITLES)} prompt slides")
+    INDEX.write_text(page[:start] + blocks(prompts) + page[stop:], encoding="utf-8")
+    print(f"Updated {INDEX} with {len(TITLES)} prompt blocks")
 
 
 if __name__ == "__main__":

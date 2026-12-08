@@ -52,19 +52,29 @@
   white-space: nowrap;
 }
 
-/* System prompts */
-.prompts-carousel {
-  overflow: hidden;
+/* System prompts: one collapsible block per module, closed by default */
+.prompts-list {
+  margin-top: 1.5rem;
 }
 
-.prompts-carousel .item {
+.prompt-module {
+  background: #fff;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  margin: 0.75rem 0;
+  padding: 0.75rem 1.25rem;
   font-size: 1rem;
-  padding: 0.5rem 3.5rem;
 }
 
-.module-selector {
+.prompt-module summary {
+  cursor: pointer;
+  font-size: 1.15rem;
   font-weight: 600;
-  margin-bottom: 1rem !important;
+  color: #363636;
+}
+
+.prompt-module[open] summary {
+  margin-bottom: 0.5rem;
 }
 
 .prompt-label {

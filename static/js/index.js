@@ -40,14 +40,5 @@ $(document).ready(function () {
     });
   }
 
-  // System prompts: long text, so no autoplay
-  bulmaCarousel.attach('.prompts-carousel', {
-    slidesToScroll: 1,
-    slidesToShow: 1,
-    loop: true,
-    infinite: true,
-    autoplay: false,
-  });
-
   bulmaSlider.attach();
 });

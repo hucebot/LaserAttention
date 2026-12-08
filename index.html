@@ -162,10 +162,10 @@
 
   <!-- Method -->
   <section class="section">
-    <div class="container">
+    <div class="container is-max-desktop">
       <h2 class="title is-3 has-text-centered">Method</h2>
       <img class="section-figure" src="resources/figures/pipeline_overview.png" alt="LaserAttention pipeline overview">
-      <div class="container is-max-desktop">
+      <div>
         <p class="figure-caption">
           <b>Overview of LaserAttention.</b> <i>Intent Extraction</i> interprets the instruction and identifies the
           end-effector, target object and contact surface. <i>3D Segmentation</i> grounds the objects and the contact
@@ -262,17 +262,141 @@
     </div>
   </section>
 
-  <!-- System prompts (generated from laserattention/prompts/prompts_laserattention.json) -->
+  <!-- Real-robot interactions -->
   <section class="hero is-small">
+    <div class="hero-body">
+      <div class="container is-max-desktop">
+        <h2 class="title is-3 has-text-centered">Interactions with TALOS</h2>
+        <div class="carousel results-carousel">
+          <div class="item">
+            <h3 class="subtitle has-text-centered">A: Vertical Contact Inference</h3>
+            <img src="resources/figures/talos_whiteboard.jpg" alt="Interaction A">
+            <p class="figure-caption">The robot infers contact on the vertical whiteboard based on a relative
+              instruction ("left of the black sponge"). Note the system's robustness to the user's stuttering during
+              the grasping command.</p>
+          </div>
+          <div class="item">
+            <h3 class="subtitle has-text-centered">B: Tilted Surface and Semantic Reasoning</h3>
+            <img src="resources/figures/talos_helmet.jpg" alt="Interaction B">
+            <p class="figure-caption">The system resolves the abstract query "opposite of Ketchup" to grasp the
+              mustard, while correctly identifying a tilted contact surface behind the helmet.</p>
+          </div>
+          <div class="item">
+            <h3 class="subtitle has-text-centered">C: Knowledge Retrieval on Tilted Geometry</h3>
+            <img src="resources/figures/talos_book.jpg" alt="Interaction C">
+            <p class="figure-caption">The instruction references external knowledge ("book that taught me how to use
+              you"), which the system grounds to the specific book title visible in the scene.</p>
+          </div>
+          <div class="item">
+            <h3 class="subtitle has-text-centered">D: Robustness to ASR Noise</h3>
+            <img src="resources/figures/talos_glass.jpg" alt="Interaction D">
+            <p class="figure-caption">The transcript contains the error "grade box" (intended: "gray box"), yet the
+              system correctly grounds the contact point on the gray surface behind the glass.</p>
+          </div>
+          <div class="item">
+            <h3 class="subtitle has-text-centered">E: Functional Description on Horizontal Surface</h3>
+            <img src="resources/figures/talos_cup.jpg" alt="Interaction E">
+            <p class="figure-caption">The user identifies the reference object via affordance ("thing I use to drink
+              coffee"), leading to successful inference of the spatial relation on the table.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT60 and results -->
+  <section class="section hero is-light">
+    <div class="container is-max-desktop">
+      <h2 class="title is-3 has-text-centered">CONTACT60 Benchmark</h2>
+      <img class="section-figure" src="resources/figures/contact60_examples.jpg" alt="Samples from CONTACT60">
+      <p class="figure-caption">
+        <b>Representative samples from the CONTACT60 evaluation dataset.</b> Each entry couples an RGB-D scene
+        observation with a natural-language spatial instruction. The green overlay indicates the ground-truth validity
+        mask manually annotated for evaluation.
+      </p>
+      <div class="content has-text-justified" style="margin-top: 1.5rem;">
+        <p>
+          <a href="https://doi.org/10.5281/zenodo.23493826">CONTACT60</a> contains 60 RGB-D images with
+          depth-aligned point clouds, captured across diverse viewpoints and scenes, from single objects to cluttered
+          multi-object setups. Each natural-language instruction comes with a manually annotated mask of the valid
+          contact region. We measure the <b>Minimum Distance to Valid Region</b> (MDVR): the Euclidean distance from
+          the predicted 3D point to the nearest point of the region, which is zero for any prediction inside it.
+          Results are medians over 10 runs per instruction, with the interquartile range.
+        </p>
+        <p class="has-text-centered">
+          <a href="https://doi.org/10.5281/zenodo.23493826"
+            class="external-link button is-normal is-rounded is-dark">
+            <span class="icon"><i class="fa fa-table"></i></span>
+            <span>CONTACT60 on Zenodo</span>
+          </a>
+          <br><small>DOI: <a href="https://doi.org/10.5281/zenodo.23493826">10.5281/zenodo.23493826</a></small>
+        </p>
+      </div>
+      <table class="table results-table">
+        <thead>
+          <tr><th>Method</th><th>VLM</th><th class="num">Error (cm) &darr;<br><small>Median (IQR)</small></th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Uniform random sampling (chance)</td><td>&mdash;</td><td class="num">33.34 (25.38; 44.22)</td></tr>
+          <tr class="group"><td colspan="3">Open-source / lightweight models</td></tr>
+          <tr><td>RoboPoint, median sampling</td><td>Vicuna-13B</td><td class="num">13.40 (7.33; 23.15)</td></tr>
+          <tr><td>RoboPoint, random sampling</td><td>Vicuna-13B</td><td class="num">12.84 (7.16; 24.17)</td></tr>
+          <tr><td>Words2Contact</td><td>Qwen2.5-VL-7B-Instruct</td><td class="num">17.18 (7.23; 31.15)</td></tr>
+          <tr><td>Words2Contact</td><td>gemma-3-4b-it</td><td class="num">12.29 (4.82; 31.96)</td></tr>
+          <tr class="ours"><td>LaserAttention (ours)</td><td>Qwen2.5-VL-7B-Instruct</td><td class="num">11.72 (3.46; 29.78)</td></tr>
+          <tr class="ours"><td>LaserAttention (ours)</td><td>gemma-3-4b-it</td><td class="num">9.37 (3.58; 23.84)</td></tr>
+          <tr class="group"><td colspan="3">Proprietary / large-scale models</td></tr>
+          <tr><td>Words2Contact</td><td>gemini-3-flash</td><td class="num">9.22 (2.89; 20.91)</td></tr>
+          <tr class="ours"><td>LaserAttention (ours)</td><td>gemini-3-flash</td><td class="num">5.09 (0.62; 20.64)</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- User study -->
+  <section class="section">
+    <div class="container is-max-desktop">
+      <h2 class="title is-3 has-text-centered">User Study: Laser vs. Arm Pointing</h2>
+      <img class="section-figure" src="resources/figures/user_study_setups.jpg" alt="User study setup on TIAGo++">
+      <p class="figure-caption">
+        <b>User study setup.</b> Participants interacted with the TIAGo++ humanoid robot to issue natural-language
+        instructions and corrections under two intent-expression modalities: laser projection (middle) and arm pointing
+        (bottom). The study included two workspace scenarios: tabletop (left), and industrial (right).
+      </p>
+      <div class="content has-text-justified" style="margin-top: 1.5rem;">
+        <p>
+          In a within-subjects study, participants instructed the robot and corrected its predictions until they were
+          satisfied. Compared with arm pointing, the laser lowered the perceived workload (NASA-TLX) and gave
+          higher usability scores (SUS).
+        </p>
+      </div>
+      <div class="columns is-vcentered">
+        <div class="column is-two-thirds">
+          <img class="section-figure" src="resources/figures/nasa_tlx_radar.png" alt="NASA-TLX and SUS radar plots">
+          <p class="figure-caption"><b>Subjective ratings.</b> Radar plots comparing NASA-TLX dimensions and SUS
+            ratings between modalities. Shaded areas denote interquartile ranges.</p>
+        </div>
+        <div class="column">
+          <img class="section-figure" src="resources/figures/sus_boxplot_significance.png" alt="SUS box plot">
+          <p class="figure-caption is-narrow"><b>System Usability Scores (SUS).</b> Background shading indicates qualitative
+            usability categories.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- System prompts (generated from laserattention/prompts/prompts_laserattention.json) -->
+  <section class="hero is-small is-light">
     <div class="hero-body">
       <div class="container is-max-desktop">
         <h2 class="title is-3 has-text-centered">System Prompts</h2>
         <p class="has-text-centered">The prompts and few-shot examples used by each module, as in the
-          <a href="https://github.com/hucebot/LaserAttention/tree/main/laserattention/prompts">code</a>.</p>
-        <div class="carousel prompts-carousel">
+          <a href="https://github.com/hucebot/LaserAttention/tree/main/laserattention/prompts">code</a>.
+          Click a module to show them.</p>
+        <div class="prompts-list">
 <!-- BEGIN PROMPTS (generated by tools/gen_prompts.py, do not edit by hand) -->
-          <div class="item">
-            <h3 class="subtitle has-text-centered module-selector">Intent Extraction</h3>
+          <details class="prompt-module">
+            <summary>Intent Extraction</summary>
             <div class="prompt">
               <p class="prompt-label">System prompt</p>
               <pre class="system-prompt">As a Vision-Language Model (VLM), your task is to interpret natural language instructions and images from a robot&#x27;s point of view to produce a structured JSON output for robotic action planning.
@@ -398,9 +522,9 @@ Ensure your interpretation is comprehensible and grounded in both language and v
 }</pre>
               </div>
             </div>
-          </div>
-          <div class="item">
-            <h3 class="subtitle has-text-centered module-selector">Spatial Reasoning</h3>
+          </details>
+          <details class="prompt-module">
+            <summary>Spatial Reasoning</summary>
             <div class="prompt">
               <p class="prompt-label">System prompt</p>
               <pre class="system-prompt">Generate detailed JSON responses that position or correct targets within a 3D scene based on user-provided object boundaries (in meters) and relative movement instructions. Objects may be given as Center(x, y, z) and Bounds(X:a~b, Y:c~d, Z:e~f); there a = left_bound, b = right_bound, c = upper_bound, d = lower_bound, e = backward_bound and f = forward_bound. Coordinates are in the camera frame: +X points right, +Y points down and +Z points away from the camera. Axis Convention: X-axis (Left/Right): Left → -X (left_bound), Right → +X (right_bound). Y-axis (Up/Down): Up → -Y (upper_bound), Down → +Y (lower_bound). Z-axis (Forward/Backward): Forward → +Z (forward_bound), Backward → -Z (backward_bound). Positioning Logic: For Object Placement, use provided boundaries directly. For Relative Positioning (e.g., &#x27;right of the cup&#x27;): Right (+X) = right_bound + displacement, Left (-X) = left_bound - displacement, Up (-Y) = upper_bound - displacement, Down (+Y) = lower_bound + displacement, Forward (+Z) = forward_bound + displacement, Backward (-Z) = backward_bound - displacement. If no displacement is provided, assume an abstract positive offset. For Position Corrections: Use unsimplified equations based on the current 3D position and user-provided movement instructions. Ensure the target remains outside or correctly aligned relative to object boundaries while respecting safety margins. Provide a clear chain-of-thought, keeping intermediate math expressions intact (do not compute final values immediately). Response Format (Always Use This JSON Template): {&quot;chain_of_thought&quot;: &quot;&quot;, &quot;math_expression_x&quot;: &quot;&quot;, &quot;math_expression_y&quot;: &quot;&quot;, &quot;math_expression_z&quot;: &quot;&quot;}.</pre>
@@ -443,9 +567,9 @@ Ensure your interpretation is comprehensible and grounded in both language and v
 }</pre>
               </div>
             </div>
-          </div>
-          <div class="item">
-            <h3 class="subtitle has-text-centered module-selector">Spatial Reasoning (without Arithmetic Parsing, ablation)</h3>
+          </details>
+          <details class="prompt-module">
+            <summary>Spatial Reasoning (without Arithmetic Parsing, ablation)</summary>
             <div class="prompt">
               <p class="prompt-label">System prompt</p>
               <pre class="system-prompt">Generate detailed JSON responses that position or correct targets within a 3D scene based on user-provided object boundaries (in meters) and relative movement instructions. Axis Convention: X-axis (Left/Right): Left → -X (left_bound), Right → +X (right_bound). Y-axis (Up/Down): Up → -Y (upper_bound), Down → +Y (lower_bound). Z-axis (Forward/Backward): Forward → +Z (forward_bound), Backward → -Z (backward_bound). Positioning Logic: For Object Placement, use provided boundaries directly. For Relative Positioning (e.g., &#x27;right of the cup&#x27;): Right (+X) = right_bound + displacement, Left (-X) = left_bound - displacement, Up (-Y) = upper_bound - displacement, Down (+Y) = lower_bound + displacement, Forward (+Z) = forward_bound + displacement, Backward (-Z) = backward_bound - displacement. If no numeric displacement is provided, use a default offset of 0.1m (or 0.03m for &#x27;slight&#x27; movements). For Position Corrections: Perform the arithmetic to calculate the precise final 3D coordinates based on the current 3D position and user-provided movement instructions. Ensure the target remains outside or correctly aligned relative to object boundaries while respecting safety margins. Provide a clear chain-of-thought, explaining the calculation steps. Response Format (Always Use This JSON Template): {&quot;chain_of_thought&quot;: &quot;&quot;, &quot;x_pos&quot;: &quot;&quot;, &quot;y_pos&quot;: &quot;&quot;, &quot;z_pos&quot;:&quot;&quot;}.</pre>
@@ -488,9 +612,9 @@ Ensure your interpretation is comprehensible and grounded in both language and v
 }</pre>
               </div>
             </div>
-          </div>
-          <div class="item">
-            <h3 class="subtitle has-text-centered module-selector">Intent Expression (verbal feedback)</h3>
+          </details>
+          <details class="prompt-module">
+            <summary>Intent Expression (verbal feedback)</summary>
             <div class="prompt">
               <p class="prompt-label">System prompt</p>
               <pre class="system-prompt">You&#x27;re helping a humanoid robot with tasks by offering natural, friendly responses while it performs hand movements. If the robot needs to interact with a surface (like a table), ask for confirmation. Keep the tone friendly and casual. Do not repeat the user command, just reply naturally. When a prediction was done usually a point was shown by you so feel free to play with words for this. When the user confirms use a quick reply as Great, On it etc. Also, if the contact surface was assumed and not explicitly stated, ask the user to be sure. Don&#x27;t ask ever by repeating the user command, when all the checks are ok just say something similar to is &#x27;How does this look?&#x27;. Always reply in JSON format.</pre>
@@ -527,131 +651,8 @@ Metadata: Task type: Grasp, End effector: left hand, Reachability: not ok</p>
 }</pre>
               </div>
             </div>
-          </div>
+          </details>
 <!-- END PROMPTS -->
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- CONTACT60 and results -->
-  <section class="section hero is-light">
-    <div class="container is-max-desktop">
-      <h2 class="title is-3 has-text-centered">CONTACT60 Benchmark</h2>
-      <img class="section-figure" src="resources/figures/contact60_examples.jpg" alt="Samples from CONTACT60">
-      <p class="figure-caption">
-        <b>Representative samples from the CONTACT60 evaluation dataset.</b> Each entry couples an RGB-D scene
-        observation with a natural-language spatial instruction. The green overlay indicates the ground-truth validity
-        mask manually annotated for evaluation.
-      </p>
-      <div class="content has-text-justified" style="margin-top: 1.5rem;">
-        <p>
-          <a href="https://doi.org/10.5281/zenodo.23493826">CONTACT60</a> contains 60 RGB-D images with
-          depth-aligned point clouds, captured across diverse viewpoints and scenes, from single objects to cluttered
-          multi-object setups. Each natural-language instruction comes with a manually annotated mask of the valid
-          contact region. We measure the <b>Minimum Distance to Valid Region</b> (MDVR): the Euclidean distance from
-          the predicted 3D point to the nearest point of the region, which is zero for any prediction inside it.
-          Results are medians over 10 runs per instruction, with the interquartile range.
-        </p>
-        <p class="has-text-centered">
-          <a href="https://doi.org/10.5281/zenodo.23493826"
-            class="external-link button is-normal is-rounded is-dark">
-            <span class="icon"><i class="fa fa-table"></i></span>
-            <span>CONTACT60 on Zenodo</span>
-          </a>
-          <br><small>DOI: <a href="https://doi.org/10.5281/zenodo.23493826">10.5281/zenodo.23493826</a></small>
-        </p>
-      </div>
-      <table class="table results-table">
-        <thead>
-          <tr><th>Method</th><th>VLM</th><th class="num">Error (cm) &darr;<br><small>Median (IQR)</small></th></tr>
-        </thead>
-        <tbody>
-          <tr><td>Uniform random sampling (chance)</td><td>&mdash;</td><td class="num">33.34 (25.38; 44.22)</td></tr>
-          <tr class="group"><td colspan="3">Open-source / lightweight models</td></tr>
-          <tr><td>RoboPoint, median sampling</td><td>Vicuna-13B</td><td class="num">13.40 (7.33; 23.15)</td></tr>
-          <tr><td>RoboPoint, random sampling</td><td>Vicuna-13B</td><td class="num">12.84 (7.16; 24.17)</td></tr>
-          <tr><td>Words2Contact</td><td>Qwen2.5-VL-7B-Instruct</td><td class="num">17.18 (7.23; 31.15)</td></tr>
-          <tr><td>Words2Contact</td><td>gemma-3-4b-it</td><td class="num">12.29 (4.82; 31.96)</td></tr>
-          <tr class="ours"><td>LaserAttention (ours)</td><td>Qwen2.5-VL-7B-Instruct</td><td class="num">11.72 (3.46; 29.78)</td></tr>
-          <tr class="ours"><td>LaserAttention (ours)</td><td>gemma-3-4b-it</td><td class="num">9.37 (3.58; 23.84)</td></tr>
-          <tr class="group"><td colspan="3">Proprietary / large-scale models</td></tr>
-          <tr><td>Words2Contact</td><td>gemini-3-flash</td><td class="num">9.22 (2.89; 20.91)</td></tr>
-          <tr class="ours"><td>LaserAttention (ours)</td><td>gemini-3-flash</td><td class="num">5.09 (0.62; 20.64)</td></tr>
-        </tbody>
-      </table>
-    </div>
-  </section>
-
-  <!-- User study -->
-  <section class="section">
-    <div class="container is-max-desktop">
-      <h2 class="title is-3 has-text-centered">User Study: Laser vs. Arm Pointing</h2>
-      <img class="section-figure" src="resources/figures/user_study_setups.jpg" alt="User study setup on TIAGo++">
-      <p class="figure-caption">
-        <b>User study setup.</b> Participants interacted with the TIAGo++ humanoid robot to issue natural-language
-        instructions and corrections under two intent-expression modalities: laser projection (middle) and arm pointing
-        (bottom). The study included two workspace scenarios: tabletop (left), and industrial (right).
-      </p>
-      <div class="content has-text-justified" style="margin-top: 1.5rem;">
-        <p>
-          In a within-subjects study, participants instructed the robot and corrected its predictions until they were
-          satisfied. Compared with arm pointing, the laser lowered the perceived workload (NASA-TLX) and gave
-          higher usability scores (SUS).
-        </p>
-      </div>
-      <div class="columns is-vcentered">
-        <div class="column is-two-thirds">
-          <img class="section-figure" src="resources/figures/nasa_tlx_radar.png" alt="NASA-TLX and SUS radar plots">
-          <p class="figure-caption"><b>Subjective ratings.</b> Radar plots comparing NASA-TLX dimensions and SUS
-            ratings between modalities. Shaded areas denote interquartile ranges.</p>
-        </div>
-        <div class="column">
-          <img class="section-figure" src="resources/figures/sus_boxplot_significance.png" alt="SUS box plot">
-          <p class="figure-caption is-narrow"><b>System Usability Scores (SUS).</b> Background shading indicates qualitative
-            usability categories.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Real-robot interactions -->
-  <section class="hero is-small is-light">
-    <div class="hero-body">
-      <div class="container is-max-desktop">
-        <h2 class="title is-3 has-text-centered">Interactions with TALOS</h2>
-        <div class="carousel results-carousel">
-          <div class="item">
-            <h3 class="subtitle has-text-centered">A: Vertical Contact Inference</h3>
-            <img src="resources/figures/talos_whiteboard.jpg" alt="Interaction A">
-            <p class="figure-caption">The robot infers contact on the vertical whiteboard based on a relative
-              instruction ("left of the black sponge"). Note the system's robustness to the user's stuttering during
-              the grasping command.</p>
-          </div>
-          <div class="item">
-            <h3 class="subtitle has-text-centered">B: Tilted Surface and Semantic Reasoning</h3>
-            <img src="resources/figures/talos_helmet.jpg" alt="Interaction B">
-            <p class="figure-caption">The system resolves the abstract query "opposite of Ketchup" to grasp the
-              mustard, while correctly identifying a tilted contact surface behind the helmet.</p>
-          </div>
-          <div class="item">
-            <h3 class="subtitle has-text-centered">C: Knowledge Retrieval on Tilted Geometry</h3>
-            <img src="resources/figures/talos_book.jpg" alt="Interaction C">
-            <p class="figure-caption">The instruction references external knowledge ("book that taught me how to use
-              you"), which the system grounds to the specific book title visible in the scene.</p>
-          </div>
-          <div class="item">
-            <h3 class="subtitle has-text-centered">D: Robustness to ASR Noise</h3>
-            <img src="resources/figures/talos_glass.jpg" alt="Interaction D">
-            <p class="figure-caption">The transcript contains the error "grade box" (intended: "gray box"), yet the
-              system correctly grounds the contact point on the gray surface behind the glass.</p>
-          </div>
-          <div class="item">
-            <h3 class="subtitle has-text-centered">E: Functional Description on Horizontal Surface</h3>
-            <img src="resources/figures/talos_cup.jpg" alt="Interaction E">
-            <p class="figure-caption">The user identifies the reference object via affordance ("thing I use to drink
-              coffee"), leading to successful inference of the spatial relation on the table.</p>
-          </div>
         </div>
       </div>
     </div>
