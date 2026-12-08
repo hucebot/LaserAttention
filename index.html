@@ -210,10 +210,16 @@
           </div>
           <div class="item">
             <h3 class="subtitle has-text-centered">3D Segmentation</h3>
-            <img src="resources/figures/module_3d_seg.png" alt="3D Segmentation Module">
+            <video class="module-video" autoplay muted loop playsinline preload="metadata" width="1920" height="1080"
+              poster="resources/videos/module_3d_segmentation.jpg" aria-label="3D Segmentation Module">
+              <source src="resources/videos/module_3d_segmentation.mp4" type="video/mp4">
+            </video>
             <p class="figure-caption">Bounding boxes detected by Grounding DINO prompt the Segment Anything Model (SAM)
               to generate precise 2D masks. These are lifted into 3D point clouds using depth data, with RANSAC-based
-              plane fitting applied to the contact surface to extract stable geometric constraints.</p>
+              plane fitting applied to the contact surface to extract stable geometric constraints. Here, the boxes
+              come from the two names given by Human-Intent Extraction, &ldquo;white helmet&rdquo; and &ldquo;grey
+              box&rdquo;. The helmet's point cloud and the plane of the grey box are what Spatial Reasoning starts from.
+              <a class="static-figure" href="resources/figures/module_3d_seg.png">Static figure</a></p>
           </div>
           <div class="item">
             <h3 class="subtitle has-text-centered">Spatial Reasoning</h3>
@@ -249,9 +255,10 @@
             <p class="figure-caption">The robot externalizes its internal plan through two synchronized channels: (1) a
               2-DoF laser physically projects the predicted 3D contact target via inverse kinematics, and (2) an LLM
               generates verbal feedback conditioned on the robot's reachability and feasibility constraints. The
-              animation shows the laser: the transform lookup from the camera to the laser base, the look-at frame
-              towards the contact point, and the inverse kinematics of the two motors, until the beam lands on the
-              contact point.
+              animation shows both: the transform lookup from the camera to the laser base, the look-at frame towards
+              the contact point, and the inverse kinematics of the two motors, until the beam lands on the contact
+              point; then the LLM's reply, written from the summary prompt and spoken by text to speech:
+              &ldquo;Here's the spot&mdash;how does this look?&rdquo;
               <a class="static-figure" href="resources/figures/module_intent_expression.png">Static figure</a></p>
           </div>
           <div class="item">
