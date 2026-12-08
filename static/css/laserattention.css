@@ -140,3 +140,9 @@
   height: 100%;
   background: #000;
 }
+
+/* the concept figure, under the abstract */
+.concept-figure { margin-top: 2rem; }
+
+/* in a .hero (flex column) the auto margins shrink the container to its longest BibTeX line: keep it at the page width, the <pre> scrolls */
+#BibTeX .container { width: 100%; }
