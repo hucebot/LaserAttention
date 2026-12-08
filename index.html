@@ -73,14 +73,12 @@
                   </a>
                 </span>
                 -->
-                <!-- TODO: video link
                 <span class="link-block">
-                  <a href="#" class="external-link button is-normal is-rounded is-dark is-size-5">
-                    <span class="icon"><i class="fab fa-youtube"></i></span>
+                  <a href="#video" class="external-link button is-normal is-rounded is-dark is-size-5">
+                    <span class="icon"><i class="fas fa-video"></i></span>
                     <span>Video</span>
                   </a>
                 </span>
-                -->
                 <span class="link-block">
                   <a href="https://github.com/hucebot/LaserAttention"
                     class="external-link button is-normal is-rounded is-dark is-size-5">
@@ -120,24 +118,24 @@
     </div>
   </section>
 
-  <!-- TODO: video
-  <section class="hero is-small">
+  <!-- Video: the T-RO multimedia attachment -->
+  <section class="hero is-small" id="video">
     <div class="hero-body">
       <div class="container">
         <div class="columns is-centered has-text-centered">
           <div class="column is-four-fifths">
+            <h2 class="title is-3">Video</h2>
             <div class="publication-video">
-              <iframe width="560" height="315" src="https://www.youtube.com/embed/VIDEO_ID"
-                title="LaserAttention video" frameborder="0"
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+              <video controls preload="metadata" playsinline poster="resources/videos/laser_attention_video.jpg"
+                aria-label="LaserAttention video, with narration and subtitles">
+                <source src="resources/videos/laser_attention_video.mp4" type="video/mp4">
+              </video>
             </div>
           </div>
         </div>
       </div>
     </div>
   </section>
-  -->
 
   <!-- Abstract -->
   <section class="section hero is-light">
@@ -562,6 +560,14 @@ Metadata: Task type: Grasp, End effector: left hand, Reachability: not ok</p>
           contact region. We measure the <b>Minimum Distance to Valid Region</b> (MDVR): the Euclidean distance from
           the predicted 3D point to the nearest point of the region, which is zero for any prediction inside it.
           Results are medians over 10 runs per instruction, with the interquartile range.
+        </p>
+        <p class="has-text-centered">
+          <a href="https://doi.org/10.5281/zenodo.23493826"
+            class="external-link button is-normal is-rounded is-dark">
+            <span class="icon"><i class="fa fa-table"></i></span>
+            <span>CONTACT60 on Zenodo</span>
+          </a>
+          <br><small>DOI: <a href="https://doi.org/10.5281/zenodo.23493826">10.5281/zenodo.23493826</a></small>
         </p>
       </div>
       <table class="table results-table">
