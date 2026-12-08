@@ -192,13 +192,21 @@
     <div class="hero-body">
       <div class="container is-max-desktop">
         <h2 class="title is-3 has-text-centered">Modules</h2>
-        <div class="carousel results-carousel">
+        <p class="has-text-centered">The animations replay real data from one interaction with TALOS: &ldquo;Place
+          your right hand 10 centimeters behind the white helmet&rdquo;, then a correction.</p>
+        <div class="carousel results-carousel modules-carousel">
           <div class="item">
             <h3 class="subtitle has-text-centered">Human-Intent Extraction</h3>
-            <img src="resources/figures/module_intent_extraction.png" alt="Human-Intent Extraction Module">
+            <video class="module-video" autoplay muted loop playsinline preload="metadata" width="1920" height="1080"
+              poster="resources/videos/module_intent_extraction.jpg" aria-label="Human-Intent Extraction Module">
+              <source src="resources/videos/module_intent_extraction.mp4" type="video/mp4">
+            </video>
             <p class="figure-caption">A Vision-Language Model grounds unstructured natural-language instructions in
               the robot's first-person view. It outputs a structured task specification, in a JSON file, identifying
-              the end-effector, target object, and contact surface.</p>
+              the end-effector, target object, and contact surface. Here, the end-effector comes from the words
+              &ldquo;right hand&rdquo; and the target object from &ldquo;white helmet&rdquo;, while the contact
+              surface, the grey box, is not said and is found in the image.
+              <a class="static-figure" href="resources/figures/module_intent_extraction.png">Static figure</a></p>
           </div>
           <div class="item">
             <h3 class="subtitle has-text-centered">3D Segmentation</h3>
@@ -209,17 +217,42 @@
           </div>
           <div class="item">
             <h3 class="subtitle has-text-centered">Spatial Reasoning</h3>
-            <img src="resources/figures/module_spatial_reasoning.png" alt="Spatial Reasoning Module">
-            <p class="figure-caption">The LLM processes 3D scene metadata to generate arithmetic expressions
-              (<b>Arithmetic Parsing Step</b>). These are evaluated and projected onto the contact plane
-              (<b>Geometric Projection Step</b>) to ensure geometric validity.</p>
+            <video class="module-video" autoplay muted loop playsinline preload="metadata" width="1920" height="1080"
+              poster="resources/videos/module_spatial_reasoning_prediction.jpg" aria-label="Spatial Reasoning Module">
+              <source src="resources/videos/module_spatial_reasoning_prediction.mp4" type="video/mp4">
+            </video>
+            <p class="figure-caption">Starting from the output of 3D Segmentation (the point cloud of the helmet and
+              the plane fitted to the grey box), the LLM processes 3D scene metadata to generate arithmetic expressions
+              (<b>Arithmetic Parsing Step</b>), here 10&nbsp;cm behind the back bound of the helmet. These are
+              evaluated and the predicted point is projected onto the contact plane (<b>Geometric Projection
+              Step</b>) to ensure geometric validity.
+              <a class="static-figure" href="resources/figures/module_spatial_reasoning.png">Static figure</a></p>
+          </div>
+          <div class="item">
+            <h3 class="subtitle has-text-centered">Spatial Reasoning: Correction</h3>
+            <video class="module-video" autoplay muted loop playsinline preload="metadata" width="1920" height="1080"
+              poster="resources/videos/module_spatial_reasoning_correction.jpg"
+              aria-label="Spatial Reasoning Module, natural-language correction">
+              <source src="resources/videos/module_spatial_reasoning_correction.mp4" type="video/mp4">
+            </video>
+            <p class="figure-caption">The user corrects the prediction in natural language: &ldquo;You should move
+              more down and left, 10&nbsp;cm for both.&rdquo; Starting from the current contact point, the LLM writes
+              the two 10&nbsp;cm moves as arithmetic expressions in the camera axes, and the result is projected onto
+              the plane of the grey box again, which gives the new contact point.</p>
           </div>
           <div class="item">
             <h3 class="subtitle has-text-centered">Intent Expression</h3>
-            <img src="resources/figures/module_intent_expression.png" alt="Intent Expression Module">
+            <video class="module-video" autoplay muted loop playsinline preload="metadata" width="1920" height="1080"
+              poster="resources/videos/module_intent_expression.jpg" aria-label="Intent Expression Module">
+              <source src="resources/videos/module_intent_expression.mp4" type="video/mp4">
+            </video>
             <p class="figure-caption">The robot externalizes its internal plan through two synchronized channels: (1) a
               2-DoF laser physically projects the predicted 3D contact target via inverse kinematics, and (2) an LLM
-              generates verbal feedback conditioned on the robot's reachability and feasibility constraints.</p>
+              generates verbal feedback conditioned on the robot's reachability and feasibility constraints. The
+              animation shows the laser: the transform lookup from the camera to the laser base, the look-at frame
+              towards the contact point, and the inverse kinematics of the two motors, until the beam lands on the
+              contact point.
+              <a class="static-figure" href="resources/figures/module_intent_expression.png">Static figure</a></p>
           </div>
           <div class="item">
             <h3 class="subtitle has-text-centered">The Pointing Device</h3>

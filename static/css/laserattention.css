@@ -35,6 +35,23 @@
   object-fit: contain;
 }
 
+/* Module animations (1920x1080, white background) */
+.results-carousel .item video.module-video {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  max-height: 34rem;
+  object-fit: contain;
+  background-color: #fff;
+}
+
+.figure-caption .static-figure {
+  font-size: 0.85rem;
+  white-space: nowrap;
+}
+
 /* System prompts */
 .prompts-carousel {
   overflow: hidden;

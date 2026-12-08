@@ -27,6 +27,7 @@ python3 tools/gen_prompts.py ../LaserAttention/laserattention/prompts/prompts_la
 index.html                  the page
 static/css/, static/js/     template styles and scripts (+ laserattention.css)
 resources/figures/          figures, rendered from the paper's PDFs
+resources/videos/           module animations (looping MP4 and first-frame poster), from the thesis slides
 resources/logos/            institution and funder logos
 tools/gen_prompts.py        regenerates the System Prompts carousel
 ```
