@@ -5,7 +5,7 @@
 <div align="center">
 
 [![Paper](https://img.shields.io/badge/Paper-T--RO_2026-blue)](https://hal.science/hal-05766960)
-[![Dataset](https://img.shields.io/badge/Dataset-CONTACT60-cyan)](https://doi.org/10.5281/zenodo.23493826)
+[![Dataset](https://img.shields.io/badge/Dataset-CONTACT60-cyan)](https://doi.org/10.5281/zenodo.23493825)
 [![Website](https://img.shields.io/badge/Website-purple)](https://hucebot.github.io/LaserAttention/)
 </div>
 
@@ -153,7 +153,7 @@ python main.py --pipeline robopoint --vlm_id wentao-yuan/robopoint-v1-vicuna-v1.
 ```
 
 ### CONTACT60
-The paper evaluates on [CONTACT60](https://doi.org/10.5281/zenodo.23493826). It holds 60 RGB-D scenes with depth-aligned point clouds. Each natural-language instruction comes with a manually annotated mask of the valid contact region. `index.csv` has one row per test case (`id,image,pointcloud,mask,prompt`). To run one test case:
+The paper evaluates on [CONTACT60](https://doi.org/10.5281/zenodo.23493825). It holds 60 RGB-D scenes with depth-aligned point clouds. Each natural-language instruction comes with a manually annotated mask of the valid contact region. `index.csv` has one row per test case (`id,image,pointcloud,mask,prompt`). To run one test case:
 ```bash
 python main.py --pipeline laserattention --vlm_id google/gemma-3-4b-it \
   --image_path CONTACT60/images/image_0000.png \
@@ -228,7 +228,7 @@ For questions or support, please contact:
 ---
 
 ## Citing LaserAttention
-If you use LaserAttention, our [CONTACT60 dataset](https://doi.org/10.5281/zenodo.23493826) or part of this code in your research, please cite:
+If you use LaserAttention, our [CONTACT60 dataset](https://doi.org/10.5281/zenodo.23493825) or part of this code in your research, please cite:
 ```bibtex
 @article{totsila2026laserattention,
   author  = {Totsila, Dionis and Donoso Krauss, Clemente and Rouxel, Quentin and Mouret, Jean-Baptiste and Ivaldi, Serena},
@@ -240,9 +240,9 @@ If you use LaserAttention, our [CONTACT60 dataset](https://doi.org/10.5281/zenod
 @misc{totsila2026contact60,
   author       = {Totsila, Dionis and Donoso Krauss, Clemente and Rouxel, Quentin and Mouret, Jean-Baptiste and Ivaldi, Serena},
   title        = {{CONTACT60}: A benchmark for language-grounded {3D} contact prediction},
-  howpublished = {Zenodo dataset, v1.0.0},
+  howpublished = {Zenodo},
   year         = {2026},
-  doi          = {10.5281/zenodo.23493826}
+  doi          = {10.5281/zenodo.23493825}
 }
 ```
 
