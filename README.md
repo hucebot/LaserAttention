@@ -1,10 +1,21 @@
 # LaserAttention: Vision-Language Models for Joint Attention in Human-Robot Interaction
 
+<div align="center">
+
+Dionis Totsila<sup>1</sup>, Clemente Donoso Krauss<sup>1</sup>, Quentin Rouxel<sup>2</sup>, Jean-Baptiste Mouret<sup>1,3</sup>, Serena Ivaldi<sup>1</sup>
+
+<sup>1</sup> Inria, Université de Lorraine, CNRS, Nancy, France &nbsp; <sup>2</sup> The Chinese University of Hong Kong &nbsp; <sup>3</sup> Bleu Robotics, Paris, France
+
+<img src="media/logos_team.png" alt="HUCEBOT, Inria, Université de Lorraine, LORIA, CNRS" width="55%">
+
+</div>
+
 ![LaserAttention concept figure](media/concept_figure.png)
 
 <div align="center">
 
-[![Paper](https://img.shields.io/badge/Paper-T--RO_2026-blue)](https://hal.science/hal-05766960)
+![Paper](https://img.shields.io/badge/Paper-IEEE_T--RO_%28coming_soon%29-lightgrey)
+[![Pre-print](https://img.shields.io/badge/Pre--print-HAL-blue)](https://hal.science/hal-05766960)
 [![Dataset](https://img.shields.io/badge/Dataset-CONTACT60-cyan)](https://doi.org/10.5281/zenodo.23493825)
 [![Website](https://img.shields.io/badge/Website-purple)](https://hucebot.github.io/LaserAttention/)
 </div>
@@ -257,11 +268,12 @@ To be announced.
 This research was supported by:
 - EU Horizon project euROBIN (GA n.101070596)
 - France 2030 program through the PEPR O2R projects AS3 and PI3 (ANR-22-EXOD-007, ANR-22-EXOD-004)
+- ANR project OSTENSIVE (ANR-24-CE33-6907)
 - Inria-AID project ATOR
 - CPER CyberEntreprises
 - Creativ’Lab platform of Inria/LORIA
 - French National Research Agency under France 2030, via the ENACT AI Cluster (ANR-23-IACL-0004)
 
 <div align="center">
-    <img src="media/ack.png" alt="Acknowledgements" width="50%">
+    <img src="media/logos_funding.png" alt="Funded by the European Union, euROBIN, PEPR O2R, ANR, ENACT" width="80%">
 </div>
